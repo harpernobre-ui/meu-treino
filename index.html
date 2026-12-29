@@ -13,13 +13,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* Direção: caderno de treino em grafite esverdeado, números grandes em condensada, brasa como único acento. Layout em coluna única com barra fixa de ação. */
 :root{
   color-scheme:dark;
   --bg:#0e1215; --s1:#151b1f; --s2:#1c2328; --line:#263036; --bar:#33414a;
-  --tx:#eceae3; --mut:#8a969c; --dim:#5c676d;
+  --tx:#eceae3; --mut:#8a969c; --dim:#7f8b91; --ph:#5c676d;
   --rn:#e6c35c; --sw:#5cb5df; --pl:#b99cf0;
   --acc:#f26b3a; --acc-ink:#1a0c06; --ok:#7bc8a0; --bad:#e8786d;
   --display:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;
@@ -176,7 +176,7 @@ details.sess summary::-webkit-details-marker{display:none}
 .kg{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:6px 12px 6px 10px;transition:border-color 160ms ease}
 .kg:focus-within{border-color:var(--acc)}
 .kg input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1;text-align:right;padding:0;font-variant-numeric:tabular-nums}
-.kg input::placeholder{color:var(--dim)}
+.kg input::placeholder{color:var(--ph)}
 .kg small{font-size:12px;color:var(--mut)}
 .kg.u input{font-size:24px}
 .foot{grid-column:2 / 4;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
@@ -258,6 +258,24 @@ body.tm{padding-bottom:calc(env(safe-area-inset-bottom) + 250px)}
   *{transition-duration:.01ms !important}
 }
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* áreas de toque de 44px */
+.seg button{min-height:44px}
+.wnav button{width:44px;height:44px}
+.rest,.lastb,.tipbtn,.sdel,.tx,.back{min-height:44px}
+.rest{padding:0 14px 0 11px;font-size:13px}
+.lastb{align-items:center}
+.tipbtn{padding-left:14px}
+.meta{margin-top:4px}
+.foot{margin-top:6px;gap:6px}
+.wd.did{background:none;border:0;padding:0;font:inherit;color:inherit}
+.tip > div{visibility:hidden;transition:visibility 260ms}
+.tip.open > div{visibility:visible}
+.weekbox{margin:26px 0 18px;padding-top:20px;border-top:1px solid var(--line)}
+.fin.arm{background:var(--tx);color:var(--bg);box-shadow:none}
+.tbtns{display:flex;gap:8px;flex:none}
+#toast{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast.act.show{pointer-events:auto}
+#toast button{flex:none;min-height:44px;margin:-8px -8px -8px 0;padding:0 14px;background:none;border:0;border-radius:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -284,16 +302,17 @@ body.tm{padding-bottom:calc(env(safe-area-inset-bottom) + 250px)}
     <div class="ring"><svg viewBox="0 0 56 56"><circle class="bg" cx="28" cy="28" r="24"></circle><circle class="fg" id="rfg" cx="28" cy="28" r="24"></circle></svg><b id="rtx">0/0</b></div>
   </div>
 
-  <div class="wnav"><button id="wprev" aria-label="Semana anterior">‹</button><span id="wname"></span><button id="wnext" aria-label="Próxima semana">›</button></div>
-  <div class="week" id="week"></div>
-  <div class="wcap"><span id="wlbl"></span><span id="wpct"></span></div>
-  <details class="sess" id="sess" hidden><summary id="sessS"></summary><div id="sessB"></div></details>
-
   <div class="today" id="today" hidden></div>
   <div class="chips" id="tabs"></div>
   <div class="chips2" id="tabs2"></div>
   <div class="list" id="list"></div>
   <label class="when"><span>Registrar em<small>Esqueceu de marcar? Escolha o dia do treino</small></span><input type="date" id="when"></label>
+  <div class="weekbox">
+  <div class="wnav"><button id="wprev" aria-label="Semana anterior">‹</button><span id="wname"></span><button id="wnext" aria-label="Próxima semana">›</button></div>
+  <div class="week" id="week"></div>
+  <div class="wcap"><span id="wlbl"></span><span id="wpct"></span></div>
+  <details class="sess" id="sess" hidden><summary id="sessS"></summary><div id="sessB"></div></details>
+  </div>
   <button class="editbtn press" id="editGo"><svg viewBox="0 0 20 20"><path d="M3 17h3.2L16 7.2 12.8 4 3 13.8V17zM11.4 5.4l3.2 3.2"/></svg><span id="editGoL">Editar este treino</span></button>
 
   <details class="rules">
@@ -338,7 +357,7 @@ body.tm{padding-bottom:calc(env(safe-area-inset-bottom) + 250px)}
 
 <div class="dock" id="dock">
   <div class="timer" id="timer"><div><div class="tbox">
-    <div class="trow"><div style="min-width:0"><div class="tl" id="bl">Descanso</div><div class="tt" id="bt">0:00</div></div><button class="tx press" id="bx">Parar</button></div>
+    <div class="trow"><div style="min-width:0"><div class="tl" id="bl">Descanso</div><div class="tt" id="bt">0:00</div></div><div class="tbtns"><button class="tx press" id="b15" aria-label="Mais 15 segundos">+15 s</button><button class="tx press" id="bx">Parar</button></div></div>
     <div class="tbar"><i id="tbi"></i></div>
   </div></div></div>
   <button class="fin press idle" id="fin"><span id="finl">Finalizar treino</span><span class="num" id="fcnt">0/0</span></button>
@@ -387,7 +406,7 @@ PLAN.P = {title:"Pilates", short:"Pilates", ex:[
   {id:"pilates-aula", n:"Aula de Pilates", s:"Aula", r:0, unit:"min", src:"P", tip:"A duração é opcional. Marque como feito ao terminar a aula.", alt:"Sem aula: faça a sequência de alongamento em casa."}
 ]};
 PLAN.R = {title:"Corrida", short:"Corrida", ex:[
-  {id:"corrida-km", n:"Corrida", s:"Livre", r:0, unit:"km", src:"R", tip:"Anote a distância total. Pode usar vírgula, ex.: 5,5.", alt:"Sem esteira ou rua livre? Faça um rodagem leve pelo tempo e anote o km aproximado."}
+  {id:"corrida-km", n:"Corrida", s:"Livre", r:0, unit:"km", src:"R", tip:"Anote a distância total. Pode usar vírgula, ex.: 5,5.", alt:"Sem esteira ou rua livre? Faça uma corrida leve por tempo e anote o km aproximado."}
 ]};
 PLAN.NP = {title:"Natação + Pilates", short:"Os dois", ex:[PLAN.N.ex[0], PLAN.P.ex[0]]};
 var DEFAULT = JSON.parse(JSON.stringify({A: PLAN.A, B: PLAN.B, C: PLAN.C, D: PLAN.D}));
@@ -414,7 +433,8 @@ function weekStart(s){ var d = pd(s), k = (d.getDay() + 6) % 7; d.setDate(d.getD
 function addDays(s, n){ var d = pd(s); d.setDate(d.getDate() + n); return ds(d); }
 function fmtDate(s){ var p = s.split("-"); return p[2] + "/" + p[1]; }
 function num(v){ var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : NaN; }
-function fmtN(x){ return (Math.round(x * 10) / 10).toString().replace(".", ","); }
+function fmtN(x){ return (Math.round(x * 100) / 100).toString().replace(".", ","); }
+function fmt1(x){ return fmtN(Math.round(x * 10) / 10); }
 function setsOf(e){ return parseInt(e.s, 10) || 3; }
 function estMin(day){ var t = 0; PLAN[day].ex.forEach(function(e){ t += setsOf(e) * (65 + e.r); }); return Math.round(t / 60 + 6); }
 
@@ -541,7 +561,7 @@ function renderWeek(){
   for(var i = 0; i < 7; i++){
     (function(i){
       var d = addDays(base, i), es = entriesOn(d);
-      var c = el("div", "wd" + (es.length ? " did" : "") + (d === TODAY ? " today" : "") + (selDate === d ? " sel" : ""));
+      var c = el(es.length ? "button" : "div", "wd" + (es.length ? " did" : "") + (d === TODAY ? " today" : "") + (selDate === d ? " sel" : ""));
       c.appendChild(el("span", null, L[i]));
       var stE = es.filter(isStr), hasN = es.some(function(h){ return h.day === "N"; });
       var oth = es.filter(function(h){ return !isStr(h); }), od = oth.length ? oth[oth.length - 1].day : "";
@@ -549,7 +569,7 @@ function renderWeek(){
       var b = el("i", null, es.length ? (stE.length ? stE[stE.length - 1].day : od) : "");
       if(es.length > 1) b.appendChild(el("sup", null, String(es.length)));
       c.appendChild(b);
-      if(es.length){ c.onclick = function(){ selDate = (selDate === d) ? null : d; renderWeek(); renderSess(true); }; }
+      if(es.length){ c.setAttribute("aria-label", dayLabel(d) + ": " + es.map(function(h){ return actName(h.day); }).join(", ")); c.setAttribute("aria-pressed", selDate === d ? "true" : "false"); c.onclick = function(){ selDate = (selDate === d) ? null : d; renderWeek(); renderSess(true); }; }
       w.appendChild(c);
     })(i);
   }
@@ -558,7 +578,7 @@ function renderWeek(){
   $("wname").textContent = weekOff === 0 ? "Esta semana" : (weekOff === 1 ? "Semana passada" : fmtDate(base) + " – " + fmtDate(addDays(base, 6)));
   $("wlbl").innerHTML = ""; $("wlbl").appendChild(el("b", null, String(n)));
   $("wlbl").appendChild(document.createTextNode((n === 1 ? " treino" : " treinos") + (nN ? " · " + nN + " natação" : "") + (nP ? " · " + nP + " pilates" : "") + (nR ? " · " + nR + (nR === 1 ? " corrida" : " corridas") : "")));
-  $("wpct").textContent = n >= goalV() ? "meta de " + goalV() + " cumprida" : (weekOff === 0 ? "faltam " + (goalV() - n) + " para a meta" : "abaixo da meta");
+  $("wpct").textContent = n >= goalV() ? "meta de " + goalV() + " cumprida" : (weekOff === 0 ? (goalV() - n === 1 ? "falta " : "faltam ") + (goalV() - n) + " para a meta" : "abaixo da meta");
   var earliest = S.hist.length ? weekStart(S.hist[0].date) : WK;
   $("wprev").disabled = base <= earliest;
   $("wnext").disabled = weekOff === 0;
@@ -575,7 +595,7 @@ function renderSess(forceOpen){
   det.hidden = false;
   var d0 = es[es.length - 1].date, sm = $("sessS"); sm.innerHTML = "";
   sm.appendChild(el("span", "sl", es[es.length - 1].day));
-  var st = el("div", "st"); st.appendChild(document.createTextNode(selDate || weekOff > 0 ? actName(es[es.length - 1].day) + (STR[es[es.length - 1].day] ? " · " + PLAN[es[es.length - 1].day].short : "") : "Última sessão · " + actName(es[es.length - 1].day).toLowerCase()));
+  var st = el("div", "st"); st.appendChild(document.createTextNode(selDate || weekOff > 0 ? actName(es[es.length - 1].day) + (STR[es[es.length - 1].day] ? " · " + PLAN[es[es.length - 1].day].short : "") : "Última sessão · " + actName(es[es.length - 1].day)));
   st.appendChild(el("small", null, dayLabel(d0) + " · " + daysAgo(d0) + (es.every(isStr) ? " · " + es.reduce(function(a, h){ return a + (h.n || 0); }, 0) + " exercícios" : "")));
   sm.appendChild(st); var ch = document.createElementNS(NS, "svg"); ch.setAttribute("viewBox", "0 0 12 12"); var pth = document.createElementNS(NS, "path"); pth.setAttribute("d", "M2.5 4.5 6 8l3.5-3.5"); ch.appendChild(pth); sm.appendChild(ch);
   var body = $("sessB"); body.innerHTML = "";
@@ -630,6 +650,7 @@ function renderChips(){
     if(k === nx) b.appendChild(el("span", "dot"));
     var m = el("div", "mini"), i = el("i"); i.style.width = Math.round(doneCount(k) / PLAN[k].ex.length * 100) + "%"; m.appendChild(i); b.appendChild(m);
     b.setAttribute("aria-label", "Treino " + k + (k === nx ? ", próximo da sequência" : ""));
+    b.setAttribute("aria-pressed", k === cur ? "true" : "false");
     b.onclick = function(){ pick(k); };
     t.appendChild(b);
   });
@@ -638,11 +659,13 @@ function renderChips(){
     var b2 = el("button", "chip2 press" + (o[0] === cur ? " on" : ""));
     b2.appendChild(el("b", o[2], o[3])); b2.appendChild(document.createTextNode(o[1]));
     b2.setAttribute("aria-label", o[0] === "NP" ? "Natação e pilates juntos" : o[1]);
+    b2.setAttribute("aria-pressed", o[0] === cur ? "true" : "false");
     b2.onclick = function(){ pick(o[0]); };
     t2.appendChild(b2);
   });
 }
 function updProg(){
+  if(finArm){ clearTimeout(finArm); finArm = null; $("fin").classList.remove("arm"); }
   var N = PLAN[cur].ex.length, n = doneCount(cur);
   $("rtx").textContent = n + "/" + N;
   $("rfg").style.strokeDashoffset = String(150.8 * (1 - n / N));
@@ -658,7 +681,7 @@ function deltaChip(chip, v, last, unit){
   if(isNaN(x) || isNaN(l)){ chip.hidden = true; return; }
   var d = x - l; chip.hidden = false;
   chip.className = "delta " + (d > 0 ? "up" : (d < 0 ? "dn" : "eq"));
-  chip.textContent = d === 0 ? "= igual" : ((d > 0 ? "+" : "−") + fmtN(Math.abs(d)) + " " + (unit || "kg"));
+  chip.textContent = d === 0 ? "= igual" : ((d > 0 ? "+" : "−") + fmtN(Math.abs(d)));
 }
 var ICON_CLOCK = '<svg viewBox="0 0 16 16"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.8V8.6l1.8 1.1M6.3 1.6h3.4"/></svg>';
 var ICON_CHEV = '<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
@@ -684,13 +707,18 @@ function renderTrain(animate){
     var row = el("article", "ex" + (S.done[k] ? " done" : ""));
     if(animate) row.style.setProperty("--i", String(i)); else row.style.animation = "none";
 
-    var c = el("button", "chk press"); c.innerHTML = ICON_CHECK; c.setAttribute("aria-label", "Marcar " + e.n + " como feito");
+    var c = el("button", "chk press"); c.innerHTML = ICON_CHECK; c.setAttribute("aria-label", "Marcar " + e.n + " como feito"); c.setAttribute("aria-pressed", S.done[k] ? "true" : "false");
+    var autoV = null;
     var toggle = function(){
       try {
         var nd = {}, x; for(x in S.done) nd[x] = S.done[x];
         if(nd[k]) delete nd[k]; else nd[k] = true;
         S.done = nd;
-        row.classList.toggle("done", !!nd[k]); save(); updProg();
+        row.classList.toggle("done", !!nd[k]); c.setAttribute("aria-pressed", nd[k] ? "true" : "false");
+        /* musculação: marcar sem digitar repete a última carga; desmarcar desfaz só o que foi preenchido aqui */
+        if(nd[k] && isS && lastE && lastE.v > 0 && !S.w[e.id]){ autoV = fmtN(lastE.v); inp.value = autoV; S.w[e.id] = autoV; deltaChip(dl, autoV, ref, un); }
+        else if(!nd[k] && autoV && S.w[e.id] === autoV){ inp.value = ""; delete S.w[e.id]; autoV = null; deltaChip(dl, "", ref, un); }
+        save(); updProg();
       } catch(err){ toast("Erro ao marcar: " + err.message); }
     };
     bindTap(c, toggle);
@@ -723,14 +751,14 @@ function renderTrain(animate){
     var ref = lastE ? {w: String(lastE.v), date: lastE.d} : null;
     var dl = el("span", "delta"); dl.hidden = true;
     if(lastE){
-      var lb = el("button", "lastb press"); lb.appendChild(document.createTextNode("Última vez")); lb.appendChild(el("b", null, fmtN(lastE.v))); lb.appendChild(document.createTextNode(un + " · " + fmtDate(lastE.d)));
+      var lb = el("button", "lastb press"); lb.appendChild(document.createTextNode("Última")); lb.appendChild(el("b", null, fmtN(lastE.v))); lb.appendChild(document.createTextNode("· " + fmtDate(lastE.d)));
       lb.setAttribute("aria-label", "Usar " + fmtN(lastE.v) + " " + un + " da última vez");
       lb.onclick = function(){ inp.value = fmtN(lastE.v); S.w[e.id] = inp.value; deltaChip(dl, inp.value, ref, un); save(); };
       foot.appendChild(lb);
     } else foot.appendChild(el("span", null, "Sem registro anterior"));
     foot.appendChild(dl);
     deltaChip(dl, inp.value, ref, un);
-    inp.oninput = function(){ if(inp.value) S.w[e.id] = inp.value; else delete S.w[e.id]; deltaChip(dl, inp.value, ref, un); save(); };
+    inp.oninput = function(){ autoV = null; var cl = inp.value.replace(/[^\d.,]/g, ""); if(cl !== inp.value) inp.value = cl; if(inp.value) S.w[e.id] = inp.value; else delete S.w[e.id]; deltaChip(dl, inp.value, ref, un); save(); };
     inp.onkeydown = function(ev){ if(ev.key === "Enter") inp.blur(); };
     var tb = el("button", "tipbtn"); tb.innerHTML = "Dicas " + ICON_CHEV; tb.setAttribute("aria-expanded", "false");
     foot.appendChild(tb);
@@ -748,6 +776,8 @@ function renderTrain(animate){
 }
 
 $("when").onchange = function(){ var v = $("when").value; logDate = v && v <= TODAY ? v : TODAY; updProg(); };
+var finArm = null;
+function disarmFin(){ if(!finArm) return; clearTimeout(finArm); finArm = null; $("fin").classList.remove("arm"); updProg(); }
 $("fin").onclick = function(){
   var ex = PLAN[cur].ex, nDone = 0, D = logDate, sfx = D !== TODAY ? " em " + fmtDate(D) : "";
   ex.forEach(function(e){ if(S.done[key(cur, e.id)]) nDone++; });
@@ -756,6 +786,13 @@ $("fin").onclick = function(){
     ex.forEach(function(e, i){ if(cards[i] && cards[i].classList.contains("done")){ S.done[key(cur, e.id)] = true; nDone++; } });
   }
   if(nDone === 0){ toast("Marque ao menos 1 exercício como feito"); return; }
+  if(nDone < ex.length && !finArm){
+    finArm = setTimeout(disarmFin, 4000); $("fin").classList.add("arm");
+    $("finl").textContent = (ex.length - nDone === 1 ? "Falta 1" : "Faltam " + (ex.length - nDone)) + ". Toque de novo para salvar"; return;
+  }
+  disarmFin(); stopTimer();
+  var snap = JSON.stringify(S), day0 = cur;
+  var undo = function(){ S = JSON.parse(snap); cur = day0; picked = true; logDate = D; view = "train"; save(); render(false); toast("Treino reaberto"); };
   var groups = {}, order = [];
   ex.forEach(function(e){
     var g = STR[cur] ? cur : (e.src || cur);
@@ -781,11 +818,16 @@ $("fin").onclick = function(){
   var fin = cur; save();
   var nx = nextDay();
   cur = nx; render(true);
-  if(STR[fin]) toast("Treino " + fin + " salvo" + sfx + ". Próximo: " + nx + " (" + PLAN[nx].short + ")");
-  else toast((days.length > 1 ? "Natação e pilates salvos" : PLAN[days[0]].title + " salvo") + sfx);
+  if(STR[fin]) toast("Treino " + fin + " salvo" + sfx + ". Próximo: " + nx + " (" + PLAN[nx].short + ")", undo);
+  else toast((days.length > 1 ? "Natação e pilates salvos" : PLAN[days[0]].title + " salvo") + sfx, undo);
   window.scrollTo(0, 0);
 };
-function toast(m){ var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(window._tt); window._tt = setTimeout(function(){ t.classList.remove("show"); }, 3200); }
+function toast(m, undo){
+  var t = $("toast"); t.textContent = ""; t.appendChild(el("span", null, m)); t.classList.toggle("act", !!undo);
+  if(undo){ var b = el("button", null, "Desfazer"); b.onclick = undo; t.appendChild(b); }
+  t.classList.add("show"); clearTimeout(window._tt);
+  window._tt = setTimeout(function(){ t.classList.remove("show"); if(undo) t.textContent = ""; }, undo ? 8000 : 3200);
+}
 
 /* ---------- evolução ---------- */
 var NS = "http://www.w3.org/2000/svg";
@@ -896,7 +938,7 @@ function renderLine(){
   [0, 0.5, 1].forEach(function(f){
     var v = mn + (mxv - mn) * f, yy = Y(v);
     sv("line", {x1: pl, x2: W - pr, y1: yy, y2: yy, style: "stroke:var(--line);stroke-width:1;stroke-dasharray:2 4"}, s);
-    sv("text", {x: pl - 6, y: yy + 4, "text-anchor": "end", style: "fill:var(--dim);font-size:10px"}, s, fmtN(v));
+    sv("text", {x: pl - 6, y: yy + 4, "text-anchor": "end", style: "fill:var(--dim);font-size:10px"}, s, fmt1(v));
   });
   if(pts.length > 1){
     var line = pts.map(function(p, i){ return X(i) + "," + Y(p.v); }).join(" ");
@@ -913,7 +955,7 @@ function renderLine(){
   if(pts.length > 1) sv("text", {x: X(pts.length - 1), y: H - 6, "text-anchor": "end", style: "fill:var(--dim);font-size:10px"}, s, fmtDate(pts[pts.length - 1].d));
   if(pts.length < 2){ cap.textContent = "1 registro até agora. Com 2 ou mais treinos aparece a linha de evolução."; return; }
   var dl = pts[pts.length - 1].v - pts[0].v, pc = pts[0].v ? dl / pts[0].v * 100 : 0;
-  cap.innerHTML = ""; var b = el("b", null, (dl >= 0 ? "+" : "−") + fmtN(Math.abs(dl)) + " " + uu + " (" + (pc >= 0 ? "+" : "−") + fmtN(Math.abs(pc)) + "%)"); cap.appendChild(b);
+  cap.innerHTML = ""; var b = el("b", null, (dl >= 0 ? "+" : "−") + fmtN(Math.abs(dl)) + " " + uu + " (" + (pc >= 0 ? "+" : "−") + fmt1(Math.abs(pc)) + "%)"); cap.appendChild(b);
   cap.appendChild(document.createTextNode(" desde " + fmtDate(pts[0].d) + ". Maior carga: " + fmtN(Math.max.apply(null, vs)) + " " + uu + "."));
 }
 function renderProgression(){
@@ -930,7 +972,7 @@ function renderProgression(){
     if(ch.length){
       var avg = ch.reduce(function(a, b){ return a + b; }, 0) / ch.length, wd = Math.min(50, Math.abs(avg) * 2.5);
       i.style.width = wd + "%"; i.style.left = avg >= 0 ? "50%" : (50 - wd) + "%"; i.style.background = avg >= 0 ? "var(--ok)" : "var(--bad)";
-      v = el("div", "v", (avg >= 0 ? "+" : "−") + fmtN(Math.abs(avg)) + "%");
+      v = el("div", "v", (avg >= 0 ? "+" : "−") + fmt1(Math.abs(avg)) + "%");
     } else { v = el("div", "v", "—"); v.style.color = "var(--dim)"; }
     row.appendChild(v); host.appendChild(row);
   });
@@ -1100,6 +1142,7 @@ function render(animate){
   $("nT").className = tab === "train" ? "on" : "";
   $("nS").className = tab === "stats" ? "on" : "";
   $("nG").className = "gear" + (tab === "set" ? " on" : "");
+  $("nT").setAttribute("aria-selected", tab === "train"); $("nS").setAttribute("aria-selected", tab === "stats"); $("nG").setAttribute("aria-selected", tab === "set");
   var on = tab === "stats" ? $("nS") : (tab === "set" ? $("nG") : $("nT")), ind = document.querySelector("#seg i");
   if(on.offsetWidth){ ind.style.width = on.offsetWidth + "px"; ind.style.transform = "translateX(" + (on.offsetLeft - 3) + "px)"; }
   $("vTrain").hidden = view !== "train";
@@ -1115,18 +1158,39 @@ $("nS").onclick = function(){ if(view !== "stats"){ view = "stats"; render(false
 $("nG").onclick = function(){ if(view !== "set"){ view = "set"; render(false); window.scrollTo(0, 0); } };
 
 /* ---------- cronômetro ---------- */
-var tm = null, tEnd = 0, tDur = 0;
+var tm = null, tEnd = 0, tDur = 0, actx = null, wl = null, curRest = "";
+/* o iPhone não vibra pelo navegador: o som é o único aviso de fim do descanso */
+function soundOn(){ try { var C = window.AudioContext || window.webkitAudioContext; if(!C) return; actx = actx || new C(); if(actx.state !== "running") actx.resume(); } catch(e){} }
+function beep(){
+  if(!actx) return;
+  try { [0, .22, .44].forEach(function(at){
+    var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + at;
+    o.frequency.value = 880; g.gain.setValueAtTime(.25, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .16);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + .17);
+  }); } catch(e){}
+}
+/* mantém a tela acesa durante o descanso; com ela apagada o aviso não toca */
+var wantWl = false;
+function wakeOn(){
+  wantWl = true;
+  try { if(navigator.wakeLock && !wl) navigator.wakeLock.request("screen").then(function(x){
+    if(!wantWl || wl){ x.release(); return; }
+    wl = x; x.addEventListener("release", function(){ if(wl === x) wl = null; });
+  }).catch(function(){}); } catch(e){}
+}
+function wakeOff(){ wantWl = false; if(wl){ var x = wl; wl = null; try { x.release(); } catch(e){} } }
+function stopTimer(){ clearInterval(tm); tm = null; clearTimeout(window._hide); wakeOff(); $("timer").className = "timer"; document.body.classList.remove("tm"); }
 function startTimer(sec, name){
-  clearInterval(tm); clearTimeout(window._hide);
+  clearInterval(tm); clearTimeout(window._hide); soundOn(); wakeOn();
   var box = $("timer"); box.className = "timer show"; document.body.classList.add("tm");
-  $("bl").textContent = "Descanso · " + name;
+  curRest = name; $("bl").textContent = "Descanso · " + name;
   tDur = sec * 1000; tEnd = Date.now() + tDur;
   function tick(){
     var ms = Math.max(0, tEnd - Date.now()), left = Math.ceil(ms / 1000);
     $("bt").textContent = Math.floor(left / 60) + ":" + pad(left % 60);
     $("tbi").style.transform = "scaleX(" + (ms / tDur) + ")";
     if(ms <= 0){
-      clearInterval(tm);
+      clearInterval(tm); tm = null; beep(); wakeOff();
       box.className = "timer show end";
       $("bl").textContent = "Pronto. Próxima série";
       try { if(navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch(e){}
@@ -1135,12 +1199,22 @@ function startTimer(sec, name){
   }
   tick(); tm = setInterval(tick, 200);
 }
-$("bx").onclick = function(){ clearInterval(tm); clearTimeout(window._hide); $("timer").className = "timer"; document.body.classList.remove("tm"); };
+$("bx").onclick = stopTimer;
+$("b15").onclick = function(){ if(tm){ tEnd += 15000; tDur = Math.max(tDur, tEnd - Date.now()); } else startTimer(15, curRest); };
+
+/* app instalado fica aberto em segundo plano: ao voltar em outro dia, recarrega. Treino em andamento há menos de 6 h continua no dia em que começou. */
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState !== "visible") return;
+  if(tm) wakeOn();
+  if(ds(new Date()) === TODAY) return;
+  if(Object.keys(S.done).length && Date.now() - S.updated < 6 * 3600000) return;
+  location.reload();
+});
 
 cur = startDay();
 render(true);
 try { if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
-try { if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js'); } catch(e){}
+try { if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){}
 </script>
 </body>
 </html>
