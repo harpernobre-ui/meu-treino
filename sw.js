@@ -1,8 +1,10 @@
-const V = "treino-v6";
+const V = "treino-v7";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 const MEDIA = ["musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4", "abre.mp4"];
+/* ignora a cópia do navegador para não guardar arquivo antigo */
+const novo = u => new Request(u, { cache: "reload" });
 /* o essencial precisa entrar; fotos e vídeos entram se der e completam depois */
-self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE).then(() => Promise.allSettled(MEDIA.map(m => c.add(m))))).then(() => self.skipWaiting())); });
+self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(novo)).then(() => Promise.allSettled(MEDIA.map(m => c.add(novo(m)))))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* mídia: cópia salva primeiro. O iPhone pede vídeo em partes e exige resposta 206. */
 async function media(req) {
