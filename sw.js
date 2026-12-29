@@ -1,5 +1,5 @@
-const V = "treino-v7";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const V = "treino-v8";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-android.png"];
 const MEDIA = ["musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4", "abre.mp4"];
 /* ignora a cópia do navegador para não guardar arquivo antigo */
 const novo = u => new Request(u, { cache: "reload" });
