@@ -106,8 +106,8 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 .swap{animation:sw .42s var(--sp)}@keyframes sw{from{opacity:0;transform:translateY(8px)}}
 /* abertura: a figura nasce em gesso e ganha vida de baixo para cima */
 .ui{transition:opacity .5s ease-out,transform .7s var(--sp)}.fig{transition:transform .8s var(--sp)}
-.wm{position:fixed;left:0;right:0;bottom:15dvh;text-align:center;pointer-events:none;opacity:0;z-index:6;transition:opacity .3s}.wm b{display:block;font-size:42px;font-weight:650;letter-spacing:-.055em;line-height:1.1}.wm span{font-size:17px;color:var(--mut)}
-.intro{overflow:hidden;height:100dvh}.intro .ui{opacity:0;transform:translateY(26px);pointer-events:none}.intro .fig{transform:translateY(calc(42dvh - 208px)) scale(1.12)}.intro .wm{opacity:1}.intro #cv{pointer-events:none}
+.wm{position:fixed;left:0;right:0;bottom:15dvh;text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);z-index:6;transition:opacity .45s ease-out,transform .6s var(--sp)}.wm b{display:block;font-size:42px;font-weight:650;letter-spacing:-.055em;line-height:1.1}.wm span{font-size:17px;color:var(--mut)}
+.intro{overflow:hidden;height:100dvh}.intro .ui{opacity:0;transform:translateY(26px);pointer-events:none}.intro .fig{transform:translateY(calc(42dvh - 208px)) scale(1.12)}.named .wm{opacity:1;transform:none}.intro #cv{pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(99% - var(--m,0%)),transparent);mask-image:linear-gradient(#000 calc(99% - var(--m,0%)),transparent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 @media(max-width:350px){.hd h1{font-size:34px}.step input{font-size:26px}.step button{width:44px;height:44px}.sel{margin:0 8px}.sel button.on span{font-size:13px;max-width:66px}.wd i{width:34px;height:34px}.timer{padding-left:18px}.timer button{padding:0 12px;font-size:15px}}
 </style>
@@ -158,7 +158,7 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
   <button class="fin press" id="fin"></button>
 </div>
 <script>
-const RIG=[{"n":"root","p":-1,"h":[0.0,1.4033,-0.5682],"t":[0.0,1.4926,0.0687]},{"n":"spine05","p":0,"h":[0.0,1.4926,0.0687],"t":[0.0,2.3686,-0.258]},{"n":"spine04","p":1,"h":[0.0,2.3686,-0.258],"t":[0.0,3.0053,-0.1618]},{"n":"spine03","p":2,"h":[0.0,3.0053,-0.1618],"t":[0.0,3.623,-0.2465]},{"n":"spine02","p":3,"h":[0.0,3.623,-0.2465],"t":[0.0,5.0235,-0.4718]},{"n":"spine01","p":4,"h":[0.0,5.0235,-0.4718],"t":[0.0,7.1476,0.1525]},{"n":"neck01","p":5,"h":[0.0,7.1476,0.1525],"t":[0.0,7.4426,0.1546]},{"n":"neck02","p":6,"h":[0.0,7.4426,0.1546],"t":[0.0,7.7879,0.2854]},{"n":"neck03","p":7,"h":[0.0,7.7879,0.2854],"t":[0.0,8.1428,0.48]},{"n":"head","p":8,"h":[0.0,8.1428,0.48],"t":[0.0,9.6865,0.465]},{"n":"clavicle.L","p":5,"h":[0.2357,6.3815,0.278],"t":[1.2029,6.5345,0.2716]},{"n":"shoulder01.L","p":10,"h":[1.2029,6.5345,0.2716],"t":[2.1579,6.0936,0.2177]},{"n":"upperarm01.L","p":11,"h":[2.1579,6.0936,0.2177],"t":[2.6853,5.5564,0.1595]},{"n":"upperarm02.L","p":12,"h":[2.6853,5.5564,0.1595],"t":[3.9021,4.1445,0.1953]},{"n":"lowerarm01.L","p":13,"h":[3.9021,4.1445,0.1953],"t":[4.599,3.4742,1.1951]},{"n":"lowerarm02.L","p":14,"h":[4.599,3.4742,1.1951],"t":[5.2959,2.8038,2.1948]},{"n":"wrist.L","p":15,"h":[5.2959,2.8038,2.1948],"t":[5.4191,2.6379,2.4999]},{"n":"finger1-1.L","p":16,"h":[5.3108,2.7373,2.6963],"t":[5.0747,2.6477,2.9351]},{"n":"finger1-2.L","p":17,"h":[5.0747,2.6477,2.9351],"t":[4.9335,2.5056,3.2942]},{"n":"finger1-3.L","p":18,"h":[4.9335,2.5056,3.2942],"t":[4.8727,2.3202,3.536]},{"n":"finger2-1.L","p":16,"h":[5.6061,2.3872,3.2762],"t":[5.6428,2.2251,3.5161]},{"n":"finger2-2.L","p":20,"h":[5.6428,2.2251,3.5161],"t":[5.637,2.0478,3.7092]},{"n":"finger2-3.L","p":21,"h":[5.637,2.0478,3.7092],"t":[5.5992,1.8328,3.9134]},{"n":"finger3-1.L","p":16,"h":[5.7923,2.2556,3.0844],"t":[5.8718,1.9713,3.3244]},{"n":"finger3-2.L","p":23,"h":[5.8718,1.9713,3.3244],"t":[5.9017,1.739,3.5243]},{"n":"finger3-3.L","p":24,"h":[5.9017,1.739,3.5243],"t":[5.9009,1.4934,3.7004]},{"n":"finger4-1.L","p":16,"h":[5.8784,2.1647,2.8926],"t":[5.9801,1.8933,3.0602]},{"n":"finger4-2.L","p":26,"h":[5.9801,1.8933,3.0602],"t":[6.0298,1.664,3.2121]},{"n":"finger4-3.L","p":27,"h":[6.0298,1.664,3.2121],"t":[6.0567,1.3986,3.347]},{"n":"finger5-1.L","p":16,"h":[5.892,2.0567,2.6755],"t":[5.959,1.8468,2.7686]},{"n":"finger5-2.L","p":29,"h":[5.959,1.8468,2.7686],"t":[5.9807,1.6875,2.8399]},{"n":"finger5-3.L","p":30,"h":[5.9807,1.6875,2.8399],"t":[6.0073,1.4825,2.9249]},{"n":"upperleg01.L","p":0,"h":[1.1181,1.4332,-0.0393],"t":[1.0193,0.6131,0.2562]},{"n":"upperleg02.L","p":32,"h":[1.0193,0.6131,0.2562],"t":[1.5054,-2.8283,0.313]},{"n":"lowerleg01.L","p":33,"h":[1.5054,-2.8283,0.313],"t":[1.7851,-5.1371,0.2494]},{"n":"lowerleg02.L","p":34,"h":[1.7851,-5.1371,0.2494],"t":[2.0647,-7.4459,0.1858]},{"n":"foot.L","p":35,"h":[2.0647,-7.4459,0.1858],"t":[2.0869,-7.7733,0.8413]},{"n":"clavicle.R","p":5,"h":[-0.2357,6.3815,0.278],"t":[-1.2029,6.5345,0.2716]},{"n":"shoulder01.R","p":37,"h":[-1.2029,6.5345,0.2716],"t":[-2.1579,6.0936,0.2177]},{"n":"upperarm01.R","p":38,"h":[-2.1579,6.0936,0.2177],"t":[-2.6853,5.5564,0.1595]},{"n":"upperarm02.R","p":39,"h":[-2.6853,5.5564,0.1595],"t":[-3.9021,4.1445,0.1953]},{"n":"lowerarm01.R","p":40,"h":[-3.9021,4.1445,0.1953],"t":[-4.599,3.4742,1.1951]},{"n":"lowerarm02.R","p":41,"h":[-4.599,3.4742,1.1951],"t":[-5.2959,2.8038,2.1948]},{"n":"wrist.R","p":42,"h":[-5.2959,2.8038,2.1948],"t":[-5.4191,2.6379,2.4999]},{"n":"finger1-1.R","p":43,"h":[-5.3108,2.7373,2.6963],"t":[-5.0747,2.6477,2.9351]},{"n":"finger1-2.R","p":44,"h":[-5.0747,2.6477,2.9351],"t":[-4.9335,2.5056,3.2942]},{"n":"finger1-3.R","p":45,"h":[-4.9335,2.5056,3.2942],"t":[-4.8727,2.3202,3.536]},{"n":"finger2-1.R","p":43,"h":[-5.6061,2.3872,3.2762],"t":[-5.6428,2.2251,3.5161]},{"n":"finger2-2.R","p":47,"h":[-5.6428,2.2251,3.5161],"t":[-5.637,2.0478,3.7092]},{"n":"finger2-3.R","p":48,"h":[-5.637,2.0478,3.7092],"t":[-5.5992,1.8328,3.9134]},{"n":"finger3-1.R","p":43,"h":[-5.7923,2.2556,3.0844],"t":[-5.8718,1.9713,3.3244]},{"n":"finger3-2.R","p":50,"h":[-5.8718,1.9713,3.3244],"t":[-5.9017,1.739,3.5243]},{"n":"finger3-3.R","p":51,"h":[-5.9017,1.739,3.5243],"t":[-5.9009,1.4934,3.7004]},{"n":"finger4-1.R","p":43,"h":[-5.8784,2.1647,2.8926],"t":[-5.9801,1.8933,3.0602]},{"n":"finger4-2.R","p":53,"h":[-5.9801,1.8933,3.0602],"t":[-6.0298,1.664,3.2121]},{"n":"finger4-3.R","p":54,"h":[-6.0298,1.664,3.2121],"t":[-6.0567,1.3986,3.347]},{"n":"finger5-1.R","p":43,"h":[-5.892,2.0567,2.6755],"t":[-5.959,1.8468,2.7686]},{"n":"finger5-2.R","p":56,"h":[-5.959,1.8468,2.7686],"t":[-5.9807,1.6875,2.8399]},{"n":"finger5-3.R","p":57,"h":[-5.9807,1.6875,2.8399],"t":[-6.0073,1.4825,2.9249]},{"n":"upperleg01.R","p":0,"h":[-1.1181,1.4332,-0.0393],"t":[-1.0193,0.6131,0.2562]},{"n":"upperleg02.R","p":59,"h":[-1.0193,0.6131,0.2562],"t":[-1.5054,-2.8283,0.313]},{"n":"lowerleg01.R","p":60,"h":[-1.5054,-2.8283,0.313],"t":[-1.7851,-5.1371,0.2494]},{"n":"lowerleg02.R","p":61,"h":[-1.7851,-5.1371,0.2494],"t":[-2.0647,-7.4459,0.1858]},{"n":"foot.R","p":62,"h":[-2.0647,-7.4459,0.1858],"t":[-2.0869,-7.7733,0.8413]}];
+const RIG=[{"n":"root","p":-1,"h":[0.0,1.4033,-0.5682],"t":[0.0,1.4926,0.0687]},{"n":"spine05","p":0,"h":[0.0,1.4926,0.0687],"t":[0.0,2.3686,-0.258]},{"n":"spine04","p":1,"h":[0.0,2.3686,-0.258],"t":[0.0,3.0053,-0.1618]},{"n":"spine03","p":2,"h":[0.0,3.0053,-0.1618],"t":[0.0,3.623,-0.2465]},{"n":"spine02","p":3,"h":[0.0,3.623,-0.2465],"t":[0.0,5.0235,-0.4718]},{"n":"spine01","p":4,"h":[0.0,5.0235,-0.4718],"t":[0.0,7.1464,0.1525]},{"n":"neck01","p":5,"h":[0.0,7.1464,0.1525],"t":[0.0,7.4228,0.1318]},{"n":"neck02","p":6,"h":[0.0,7.4228,0.1318],"t":[-0.0,7.8811,0.293]},{"n":"neck03","p":7,"h":[-0.0,7.8811,0.293],"t":[-0.0,8.2392,0.5761]},{"n":"head","p":8,"h":[-0.0,8.2392,0.5761],"t":[0.0,9.6728,0.5598]},{"n":"clavicle.L","p":5,"h":[0.2357,6.3815,0.278],"t":[1.2029,6.5345,0.2716]},{"n":"shoulder01.L","p":10,"h":[1.2029,6.5345,0.2716],"t":[2.1579,6.0936,0.2177]},{"n":"upperarm01.L","p":11,"h":[2.1579,6.0936,0.2177],"t":[2.6853,5.5564,0.1595]},{"n":"upperarm02.L","p":12,"h":[2.6853,5.5564,0.1595],"t":[3.9021,4.1445,0.1953]},{"n":"lowerarm01.L","p":13,"h":[3.9021,4.1445,0.1953],"t":[4.599,3.4742,1.1951]},{"n":"lowerarm02.L","p":14,"h":[4.599,3.4742,1.1951],"t":[5.2959,2.8038,2.1948]},{"n":"wrist.L","p":15,"h":[5.2959,2.8038,2.1948],"t":[5.4191,2.6379,2.4999]},{"n":"finger1-1.L","p":16,"h":[5.3108,2.7373,2.6963],"t":[5.0747,2.6477,2.9351]},{"n":"finger1-2.L","p":17,"h":[5.0747,2.6477,2.9351],"t":[4.9335,2.5056,3.2942]},{"n":"finger1-3.L","p":18,"h":[4.9335,2.5056,3.2942],"t":[4.8727,2.3202,3.536]},{"n":"finger2-1.L","p":16,"h":[5.6061,2.3872,3.2762],"t":[5.6428,2.2251,3.5161]},{"n":"finger2-2.L","p":20,"h":[5.6428,2.2251,3.5161],"t":[5.637,2.0478,3.7092]},{"n":"finger2-3.L","p":21,"h":[5.637,2.0478,3.7092],"t":[5.5992,1.8328,3.9134]},{"n":"finger3-1.L","p":16,"h":[5.7923,2.2556,3.0844],"t":[5.8718,1.9713,3.3244]},{"n":"finger3-2.L","p":23,"h":[5.8718,1.9713,3.3244],"t":[5.9017,1.739,3.5243]},{"n":"finger3-3.L","p":24,"h":[5.9017,1.739,3.5243],"t":[5.9009,1.4934,3.7004]},{"n":"finger4-1.L","p":16,"h":[5.8784,2.1647,2.8926],"t":[5.9801,1.8933,3.0602]},{"n":"finger4-2.L","p":26,"h":[5.9801,1.8933,3.0602],"t":[6.0298,1.664,3.2121]},{"n":"finger4-3.L","p":27,"h":[6.0298,1.664,3.2121],"t":[6.0567,1.3986,3.347]},{"n":"finger5-1.L","p":16,"h":[5.892,2.0567,2.6755],"t":[5.959,1.8468,2.7686]},{"n":"finger5-2.L","p":29,"h":[5.959,1.8468,2.7686],"t":[5.9807,1.6875,2.8399]},{"n":"finger5-3.L","p":30,"h":[5.9807,1.6875,2.8399],"t":[6.0073,1.4825,2.9249]},{"n":"upperleg01.L","p":0,"h":[1.1181,1.4332,-0.0393],"t":[1.0193,0.6131,0.2562]},{"n":"upperleg02.L","p":32,"h":[1.0193,0.6131,0.2562],"t":[1.5054,-2.8283,0.313]},{"n":"lowerleg01.L","p":33,"h":[1.5054,-2.8283,0.313],"t":[1.7851,-5.1371,0.2494]},{"n":"lowerleg02.L","p":34,"h":[1.7851,-5.1371,0.2494],"t":[2.0647,-7.4459,0.1858]},{"n":"foot.L","p":35,"h":[2.0647,-7.4459,0.1858],"t":[2.0869,-7.7733,0.8413]},{"n":"clavicle.R","p":5,"h":[-0.2357,6.3815,0.278],"t":[-1.2029,6.5345,0.2716]},{"n":"shoulder01.R","p":37,"h":[-1.2029,6.5345,0.2716],"t":[-2.1579,6.0936,0.2177]},{"n":"upperarm01.R","p":38,"h":[-2.1579,6.0936,0.2177],"t":[-2.6853,5.5564,0.1595]},{"n":"upperarm02.R","p":39,"h":[-2.6853,5.5564,0.1595],"t":[-3.9021,4.1445,0.1953]},{"n":"lowerarm01.R","p":40,"h":[-3.9021,4.1445,0.1953],"t":[-4.599,3.4742,1.1951]},{"n":"lowerarm02.R","p":41,"h":[-4.599,3.4742,1.1951],"t":[-5.2959,2.8038,2.1948]},{"n":"wrist.R","p":42,"h":[-5.2959,2.8038,2.1948],"t":[-5.4191,2.6379,2.4999]},{"n":"finger1-1.R","p":43,"h":[-5.3108,2.7373,2.6963],"t":[-5.0747,2.6477,2.9351]},{"n":"finger1-2.R","p":44,"h":[-5.0747,2.6477,2.9351],"t":[-4.9335,2.5056,3.2942]},{"n":"finger1-3.R","p":45,"h":[-4.9335,2.5056,3.2942],"t":[-4.8727,2.3202,3.536]},{"n":"finger2-1.R","p":43,"h":[-5.6061,2.3872,3.2762],"t":[-5.6428,2.2251,3.5161]},{"n":"finger2-2.R","p":47,"h":[-5.6428,2.2251,3.5161],"t":[-5.637,2.0478,3.7092]},{"n":"finger2-3.R","p":48,"h":[-5.637,2.0478,3.7092],"t":[-5.5992,1.8328,3.9134]},{"n":"finger3-1.R","p":43,"h":[-5.7923,2.2556,3.0844],"t":[-5.8718,1.9713,3.3244]},{"n":"finger3-2.R","p":50,"h":[-5.8718,1.9713,3.3244],"t":[-5.9017,1.739,3.5243]},{"n":"finger3-3.R","p":51,"h":[-5.9017,1.739,3.5243],"t":[-5.9009,1.4934,3.7004]},{"n":"finger4-1.R","p":43,"h":[-5.8784,2.1647,2.8926],"t":[-5.9801,1.8933,3.0602]},{"n":"finger4-2.R","p":53,"h":[-5.9801,1.8933,3.0602],"t":[-6.0298,1.664,3.2121]},{"n":"finger4-3.R","p":54,"h":[-6.0298,1.664,3.2121],"t":[-6.0567,1.3986,3.347]},{"n":"finger5-1.R","p":43,"h":[-5.892,2.0567,2.6755],"t":[-5.959,1.8468,2.7686]},{"n":"finger5-2.R","p":56,"h":[-5.959,1.8468,2.7686],"t":[-5.9807,1.6875,2.8399]},{"n":"finger5-3.R","p":57,"h":[-5.9807,1.6875,2.8399],"t":[-6.0073,1.4825,2.9249]},{"n":"upperleg01.R","p":0,"h":[-1.1181,1.4332,-0.0393],"t":[-1.0193,0.6131,0.2562]},{"n":"upperleg02.R","p":59,"h":[-1.0193,0.6131,0.2562],"t":[-1.5054,-2.8283,0.313]},{"n":"lowerleg01.R","p":60,"h":[-1.5054,-2.8283,0.313],"t":[-1.7851,-5.1371,0.2494]},{"n":"lowerleg02.R","p":61,"h":[-1.7851,-5.1371,0.2494],"t":[-2.0647,-7.4459,0.1858]},{"n":"foot.R","p":62,"h":[-2.0647,-7.4459,0.1858],"t":[-2.0869,-7.7733,0.8413]}];
 /* motor do boneco: malha com esqueleto, IK de braços e pernas, sombra, aparelhos. unidade = 10 cm */
 const v={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),nz:a=>{const l=Math.hypot(a[0],a[1],a[2])||1e-9;return[a[0]/l,a[1]/l,a[2]/l]},mix:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],orth:(a,y)=>v.nz(v.sub(a,v.mul(y,v.dot(a,y)))),mir:a=>[-a[0],a[1],a[2]]};
 // matriz 3x3 = [colX,colY,colZ]
@@ -172,37 +172,64 @@ function Avatar(cv){
  const SK=`uniform vec4 bn[192];vec3 sk(vec3 p,vec4 w,uvec4 b,float k){vec3 o=vec3(0);vec4 q=vec4(p,k);for(int i=0;i<4;i++){int j=int(b[i])*3;o+=w[i]*vec3(dot(bn[j],q),dot(bn[j+1],q),dot(bn[j+2],q));}return o;}`;
  const vsB=`#version 300 es
 layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in uvec4 bi;layout(location=3)in vec4 bw;layout(location=4)in vec4 co;layout(location=5)in vec4 mu;layout(location=6)in float mt;
-uniform vec4 bx;uniform mat4 vp,lp;uniform float amt[24];${SK}out vec3 N,P,C,R;out float A,G;out vec4 L;flat out int M;
-void main(){vec3 r=bx.xyz+p*65535.*bx.w;R=r;P=sk(r,bw,bi,1.);N=sk(n,bw,bi,0.);C=co.rgb*co.rgb;A=co.a;M=int(mt+.5);int a=int(mu.x*255.+.5),b=int(mu.z*255.+.5);G=clamp(max(amt[a]*mu.y,amt[b]*mu.w),0.,1.);L=lp*vec4(P+normalize(N)*.06,1.);gl_Position=vp*vec4(P,1.);}`;
+uniform vec4 bx;uniform mat4 vp,lp;uniform float amt[24];${SK}out vec3 N,P,C,R,Rn;out float A,G;out vec4 L;flat out int M;
+void main(){vec3 r=bx.xyz+p*65535.*bx.w;R=r;Rn=n;P=sk(r,bw,bi,1.);N=sk(n,bw,bi,0.);C=co.rgb*co.rgb;A=co.a;M=int(mt+.5);int a=int(mu.x*255.+.5),b=int(mu.z*255.+.5);G=clamp(max(amt[a]*mu.y,amt[b]*mu.w),0.,1.);L=lp*vec4(P+normalize(N)*.06,1.);gl_Position=vp*vec4(P,1.);}`;
  const vsP=`#version 300 es
-layout(location=0)in vec3 p;layout(location=1)in vec3 n;uniform mat4 vp,lp,md;uniform vec4 tint;uniform int pm;out vec3 N,P,C,R;out float A,G;out vec4 L;flat out int M;
-void main(){vec4 q=md*vec4(p,1.);P=q.xyz;R=p;N=mat3(md)*n;C=tint.rgb*tint.rgb;A=1.;G=0.;M=pm;L=lp*vec4(P+normalize(N)*.06,1.);gl_Position=vp*q;}`;
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;uniform mat4 vp,lp,md;uniform vec4 tint;uniform int pm;out vec3 N,P,C,R,Rn;out float A,G;out vec4 L;flat out int M;
+void main(){vec4 q=md*vec4(p,1.);P=q.xyz;R=p;Rn=n;N=mat3(md)*n;C=tint.rgb*tint.rgb;A=1.;G=0.;M=pm;L=lp*vec4(P+normalize(N)*.06,1.);gl_Position=vp*q;}`;
  const fs=`#version 300 es
-precision highp float;precision highp sampler2DShadow;in vec3 N,P,C,R;in float A,G;in vec4 L;flat in int M;uniform vec3 eye,ld;uniform sampler2DShadow sh;uniform float al,cut;out vec4 o;
+precision highp float;precision highp sampler2DShadow;in vec3 N,P,C,R,Rn;in float A,G;in vec4 L;flat in int M;uniform vec3 eye,ld;uniform sampler2DShadow sh;uniform sampler2D fc;uniform float al,bare,cut;out vec4 o;
 float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5);}
-float sha(){vec3 q=L.xyz*.5+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;float s=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(sh,vec3(q.xy+vec2(i,j)*1.3/1536.,q.z-.0022));return s/9.;}
+float ns(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 bump(vec3 n,float v,float k){vec3 a=dFdx(P),b=dFdy(P),r1=cross(b,n),r2=cross(n,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(v)*r1+dFdy(v)*r2);return normalize(abs(d)*n-k*g);}
+float sha(){vec3 q=L.xyz*.5+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;float s=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)s+=texture(sh,vec3(q.xy+(vec2(i,j)-1.5)*1.9/2048.,q.z-.0022));return s/16.;}
+vec2 gx,gy;vec3 tl(float k,float u,float y){vec2 q=vec2((k+clamp(u,.004,.996))/3.,clamp((9.75-y)/2.55,.002,.998));return pow(textureGrad(fc,q,gx/vec2(3.,1.),gy/vec2(3.,1.)).rgb,vec3(2.2));}
 void main(){vec3 V=normalize(eye-P),n=normalize(N);if(dot(n,V)<0.&&M!=9)n=mix(n,-n,step(.35,-dot(n,V)));
  if(M==8){float s=sha(),d=length(P.xz-vec2(0.))/13.;float a=(1.-s)*.34*smoothstep(1.,.45,d);o=vec4(vec3(.10,.13,.17)*a,a);return;}
- vec3 c=C;float sp=.10,ex=22.,wr=.30;if(M==1){sp=.05;ex=9.;n=normalize(n+(vec3(h(floor(R*26.)),h(floor(R*26.)+3.),h(floor(R*26.)+7.))-.5)*.7);}else if(M==2){sp=.03;ex=8.;wr=.15;}else if(M==3||M==4){sp=.12;ex=20.;}else if(M==5){sp=1.2;ex=140.;}else if(M==6){sp=.9;ex=60.;wr=.1;}else if(M==7){sp=.18;ex=26.;wr=.1;}else if(M==9){sp=.9;ex=90.;}
- vec3 ac=vec3(1.,.17,.02);float g=smoothstep(.12,.72,G);if(M==1||M==5)g=0.;c=mix(c,ac*(M==2?.62:.86),g*.92);float ed=P.y-cut-.35*sin(P.x*2.3+P.z*1.7)-.2*sin(P.z*4.1);if(ed>0.){c=vec3(.60,.62,.64);sp=.05;ex=12.;}c=mix(c,vec3(1.,.30,.05),smoothstep(1.1,0.,abs(ed))*step(cut,40.)*.85);
- float s=sha(),d=dot(n,ld),k=max((d+wr)/(1.+wr),0.)*mix(1.,s,smoothstep(-.1,.25,d));float ao=mix(.45,1.,A);
- vec3 lit=vec3(3.1,2.95,2.75)*k*mix(.75,1.,A)+mix(vec3(.42,.40,.39),vec3(.92,1.02,1.14),.5+.5*n.y)*.95*ao+vec3(.75,.8,.9)*pow(max(dot(n,normalize(vec3(.8,.25,-.55))),0.),2.)*.9*ao;
- vec3 H=normalize(ld+V);c=c*lit*.40+vec3(1.,.97,.93)*sp*pow(max(dot(n,H),0.),ex)*s*A+pow(1.-max(dot(n,V),0.),4.)*.10*ao*(M==1?.4:1.);c+=ac*g*.05;
- c=c*(1.+c*.15)/(1.+c*.30);o=vec4(pow(c,vec3(1./2.2)),1.)*al;}`;
+ vec3 c=C;float hm=0.,hr=0.;if(M==10||M==11){vec3 q=R-vec3(0.,8.32,0.);vec3 dx=dFdx(R),dy=dFdy(R);gx=vec2(length(dx)/2.,length(dx)/2.55);gy=vec2(length(dy)/2.,length(dy)/2.55);
+ vec3 r=normalize(Rn);float wf=pow(max(r.z,0.),3.)*1.6*smoothstep(.75,.69,abs(q.x)),wd=pow(abs(r.x),3.),wb=pow(max(-r.z,0.),3.);if(M==11){wf=1.;wd=wb=0.;}float u=(q.x+.95)/1.9;
+ vec3 t=(tl(0.,u,q.y)*wf+tl(1.,(q.z+.45)/2.3,q.y)*wd+tl(2.,u,q.y)*wb)/(wf+wd+wb+1e-4);
+ float tp=smoothstep(.45,.85,r.y)*smoothstep(9.2,9.4,q.y);t=mix(t,vec3(.017,.014,.012)*(.4+1.7*h(floor(R*20.))),tp);
+ hm=M==11?1.:smoothstep(0.,.16,q.y-(7.66-.40*max(q.z,0.)));hr=smoothstep(.085,.03,dot(t,vec3(.33)))*hm;c=mix(C,t,hm);}
+ if(M==12&&bare<.5)discard;
+ bool sk=M==0||M==12||M==10,cl=M==2||M==13;float px=length(fwidth(R)),near=smoothstep(.055,.012,px);
+ float sp=.10,ex=22.;vec3 wr=vec3(.18);float gl2=0.,am=1.;
+ if(sk){wr=vec3(.48,.26,.18);if(near>0.){float p1=ns(R*34.),p2=ns(R*78.);n=normalize(mix(n,bump(n,(p1*.6+p2*.4)*.0045,1.),near*.75*(1.-hr)*(M==10?.35:1.)));c*=1.+near*(1.-hm)*((p2-.5)*.10+(ns(R*13.)-.5)*.10);}sp=mix(.13,.03,hr);ex=mix(16.,9.,hr);gl2=(1.-hr)*(1.-.5*hm);}
+ else if(M==11){sp=.35;ex=120.;wr=vec3(.5);}
+ else if(cl){sp=.035;ex=7.;float w=near*(sin(R.x*210.)*sin(R.y*150.));c*=1.+.10*w;c*=.85+.3*ns(R*vec3(9.,5.,9.));}
+ else if(M==3){sp=.10;ex=18.;float w=near*(sin((R.x+R.z)*120.)*sin((R.y*1.2+R.z)*120.));c*=1.+.4*w;}
+ else if(M==4){sp=.10;ex=24.;}else if(M==6){sp=.9;ex=60.;}else if(M==7){sp=.18;ex=26.;}else if(M==9){sp=.9;ex=90.;}
+ vec3 ac=vec3(1.,.17,.02);float g=smoothstep(.12,.72,G);if(M==11)g=0.;g*=1.-hm;
+ if(sk)c=mix(c,vec3(.98,.19,.035)*(.62+.5*A),g*.80);else if(cl)c=mix(c,ac*.66*(.6+.5*A),g*.92);
+ // balao vermelho no peito esquerdo
+ if(M==13&&Rn.z>.15){vec2 q=(R.xy-vec2(1.02,8.32+5.42))/1.18;float aa=max(px/1.18,.004);vec2 e=q/vec2(.205,.25);e.x*=1.-.16*clamp(-e.y,0.,1.);float d=(length(e)-1.)*.21;float kn=max(abs(q.x)-(-q.y-.245)*.55,max(-q.y-.305,q.y+.24));float sx=.030*sin((q.y+.30)*17.);float st=max(abs(q.x-sx)-.011,max(q.y+.30,-q.y-.66));
+  vec3 rd=vec3(.66,.022,.026)*(1.12-.55*smoothstep(.2,1.05,length(e-vec2(-.28,.30))));rd=mix(rd,vec3(.95,.62,.58),.75*smoothstep(.30,.12,length((e-vec2(-.42,.45))*vec2(1.5,.9))));c=mix(c,vec3(.45,.44,.43),smoothstep(aa,-aa,st)*.8);c=mix(c,rd,smoothstep(aa,-aa,min(d,kn)));}
+float ed=P.y-cut-.35*sin(P.x*2.3+P.z*1.7)-.2*sin(P.z*4.1);if(ed>0.){c=vec3(.60,.62,.64);sp=.05;ex=12.;sk=cl=false;hr=0.;gl2=0.;wr=vec3(.25);}c=mix(c,vec3(1.,.30,.05),smoothstep(1.1,0.,abs(ed))*step(cut,40.)*.85); float s=sha(),d=dot(n,ld);vec3 k=pow(max((d+wr)/(1.+wr),0.),vec3(1.15))*mix(vec3(1.),vec3(s),smoothstep(-.1,.25,d));if(sk)k=mix(k,k*vec3(1.10,.97,.92),1.-s);
+ float ao=A;if(M==10||M==11)ao=mix(ao,1.,.55*hm);vec3 a3=sk?pow(vec3(ao),vec3(.85,1.15,1.25)):vec3(ao);
+ bool pr=M==6||M==7||M==9||M==5;float up=.5+.5*n.y;
+ vec3 amb=pr?mix(vec3(.42,.40,.39),vec3(.92,1.02,1.14),up)*.95:mix(vec3(.30,.255,.23),vec3(.70,.76,.84),up)*mix(.80,1.05,hm);
+ vec3 r1=normalize(vec3(ld.z*.75+.0,.30,-ld.x*.75)-ld*.35),r2=normalize(vec3(-ld.z,.25,ld.x)-ld*.55);
+ vec3 lit=vec3(3.55,3.32,3.05)*k*mix(.70,1.,A)+amb*a3+(vec3(.95,1.02,1.15)*pow(max(dot(n,r1),0.),1.6)*.85+vec3(1.,.86,.74)*pow(max(dot(n,r2),0.),1.8)*.70)*a3;
+ vec3 H=normalize(ld+V);float nv=max(dot(n,V),0.),nh=max(dot(n,H),0.),fr=pow(1.-nv,4.);
+ c=c*lit*.40+vec3(1.,.96,.91)*(sp*pow(nh,ex)+gl2*.10*pow(nh,62.))*s*A;c+=vec3(.80,.90,1.)*fr*(sk?.10:cl?.055:.10)*ao*(1.-.75*hr);
+ if(cl)c+=(vec3(.060,.063,.070)*pow(1.-nv,2.2)+vec3(.010)*k)*ao*(1.-g);c+=ac*g*.085;
+ c=c*(1.+c*.12)/(1.+c*.30);c=mix(c,c*c*(3.-2.*c),.22);o=vec4(pow(c,vec3(1./2.2)),1.)*al;}`;
  const dB=`#version 300 es
 layout(location=0)in vec3 p;layout(location=2)in uvec4 bi;layout(location=3)in vec4 bw;uniform vec4 bx;uniform mat4 lp;${SK}void main(){gl_Position=lp*vec4(sk(bx.xyz+p*65535.*bx.w,bw,bi,1.),1.);}`,dP=`#version 300 es
 layout(location=0)in vec3 p;uniform mat4 lp,md;void main(){gl_Position=lp*md*vec4(p,1.);}`,dF=`#version 300 es
 precision mediump float;void main(){}`;
  const prog=(a,b)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,a],[gl.FRAGMENT_SHADER,b]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const q=gl.getActiveUniform(p,i).name.replace("[0]","");u[q]=gl.getUniformLocation(p,q)}return{p,u}};
  const PB=prog(vsB,fs),PP=prog(vsP,fs),SB=prog(dB,dF),SP=prog(dP,dF);
- const SZ=1536,tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[k,x]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+ const SZ=2048,tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[k,x]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+ const ft=gl.createTexture();const skin=m=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ft);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);const e=gl.getExtension("EXT_texture_filter_anisotropic");if(e)gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0)};for(const p of[PB,PP]){gl.useProgram(p.p);gl.uniform1i(p.u.sh,0);gl.uniform1i(p.u.fc,1)}
+ const pic=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>{skin(m);ok()};m.onerror=no;m.src=u});
  const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tx,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
  async function mesh(u){let r=await fetch(u);if(!r.ok)throw Error(u);const b=await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(),h=new Uint32Array(b,0,2),f=new Float32Array(b,8,4),n=h[0];let o=24;const va=gl.createVertexArray();gl.bindVertexArray(va);const B=(d,t=gl.ARRAY_BUFFER)=>{gl.bindBuffer(t,gl.createBuffer());gl.bufferData(t,d,gl.STATIC_DRAW)};
-  B(new Uint8Array(b,o,n*6));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);o+=n*6;if(n%2)o+=2;B(new Uint8Array(b,o,n*3));gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.BYTE,true,0,0);o+=n*3;
+  B(new Uint8Array(b,o,n*6));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,0,0);o+=n*6;if(n%2)o+=2;B(new Uint8Array(b,o,n*6));gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.SHORT,true,0,0);o+=n*6;if(n%2)o+=2;
   B(new Uint8Array(b,o,n*4));gl.enableVertexAttribArray(2);gl.vertexAttribIPointer(2,4,gl.UNSIGNED_BYTE,0,0);o+=n*4;for(const l of[3,4,5]){B(new Uint8Array(b,o,n*4));gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.UNSIGNED_BYTE,true,0,0);o+=n*4}
   B(new Uint8Array(b,o,n));gl.enableVertexAttribArray(6);gl.vertexAttribPointer(6,1,gl.UNSIGNED_BYTE,false,0,0);o+=n;while(o%4)o++;B(new Uint32Array(b,o,h[1]),gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);return{va,n:h[1],f:Array.from(f)}}
  let body,shirt,rig,ix={},rest={},bn=new Float32Array(768);
- me.load=async d=>{[body,shirt,rig]=await Promise.all([mesh(d+"body-1.gz"),mesh(d+"shirt-1.gz"),JSON.parse(JSON.stringify(RIG))]);rig.forEach((b,i)=>{ix[b.n]=i;b.h[1]+=FY;b.t[1]+=FY});body.f[1]+=FY;shirt.f[1]+=FY;
+ me.load=async d=>{[body,shirt,rig]=await Promise.all([mesh(d+"body-2.gz"),mesh(d+"shirt-2.gz"),JSON.parse(JSON.stringify(RIG)),pic(d+"face-2.jpg")]);rig.forEach((b,i)=>{ix[b.n]=i;b.h[1]+=FY;b.t[1]+=FY});body.f[1]+=FY;shirt.f[1]+=FY;
   const h=n=>rig[ix[n]].h,t=n=>rig[ix[n]].t;me.h=h;
   for(const s of"LR"){const S=h("upperarm01."+s),E=h("lowerarm01."+s),W=h("wrist."+s),k=v.orth(v.sub(h(`finger2-1.${s}`),h(`finger5-1.${s}`)),v.nz(v.sub(h(`finger3-1.${s}`),W))),hd=v.nz(v.sub(h(`finger3-1.${s}`),W));let pn=v.cross(k,hd);if(v.dot(pn,v.sub(t(`finger3-3.${s}`),h(`finger3-1.${s}`)))<0)pn=v.mul(pn,-1);
    const H=h("upperleg01."+s),K=h("lowerleg01."+s),A=h("foot."+s),el=(a,b,c)=>v.orth(v.sub(b,a),v.nz(v.sub(c,a)));
@@ -249,7 +276,7 @@ precision mediump float;void main(){}`;
  me.draw=(props=[],opt={})=>{if(!body)return;const c=me.cam,e=v.add(c.at,v.mul([Math.sin(c.yaw)*Math.cos(c.pitch),Math.sin(c.pitch),Math.cos(c.yaw)*Math.cos(c.pitch)],c.dist)),asp=cv.width/cv.height,f=1/Math.tan((c.fov||.40)/2),n=4,fr=160,vp=mm([f/asp,0,0,0,0,f,0,0,c.sx||0,c.sy||0,-(fr+n)/(fr-n),-1,0,0,-2*fr*n/(fr-n),0],view(e,c.at));
   // luz acompanha a câmera, para a figura ficar sempre bem iluminada
   const cy=Math.cos(c.yaw),sy=Math.sin(c.yaw),l=[ld[0]*cy+ld[2]*sy,ld[1],-ld[0]*sy+ld[2]*cy],r=12.5,ct=[0,8,0],lp=mm([1/r,0,0,0,0,1/r,0,0,0,0,-1/30,0,0,0,0,1],view(v.add(ct,v.mul(l,30)),ct));for(let i=2;i<16;i+=4);
-  const all=props.flat(3).filter(Boolean),ms=opt.shirt?[body,shirt]:[body],dr=(PBx,PPx,sh)=>{gl.useProgram(PBx.p);const U=PBx.u;gl.uniform4fv(U.bn,bn);gl.uniformMatrix4fv(U.lp,false,lp);if(!sh){gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform1fv(U.amt,me.amt);gl.uniform3fv(U.eye,e);gl.uniform3fv(U.ld,l);gl.uniform1f(U.al,1);gl.uniform1f(U.cut,me.cut)}for(const m of ms){gl.uniform4fv(U.bx,m.f);gl.bindVertexArray(m.va);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}
+  const all=props.flat(3).filter(Boolean),ms=opt.water?[body]:[body,shirt],dr=(PBx,PPx,sh)=>{gl.useProgram(PBx.p);const U=PBx.u;gl.uniform4fv(U.bn,bn);gl.uniformMatrix4fv(U.lp,false,lp);if(!sh){gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform1fv(U.amt,me.amt);gl.uniform3fv(U.eye,e);gl.uniform3fv(U.ld,l);gl.uniform1f(U.al,1);gl.uniform1f(U.bare,opt.water?1:0);gl.uniform1f(U.cut,me.cut)}for(const m of ms){gl.uniform4fv(U.bx,m.f);gl.bindVertexArray(m.va);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}
    gl.useProgram(PPx.p);const Q=PPx.u;gl.uniformMatrix4fv(Q.lp,false,lp);if(!sh){gl.uniformMatrix4fv(Q.vp,false,vp);gl.uniform3fv(Q.eye,e);gl.uniform3fv(Q.ld,l);gl.uniform1f(Q.al,1);gl.uniform1f(Q.cut,me.cut)}for(const o of all){if(sh&&o.m==9)continue;gl.uniformMatrix4fv(Q.md,false,o.md);if(!sh){gl.uniform4f(Q.tint,...o.c.map(x=>Math.sqrt(Math.pow(x,2.2))),1);gl.uniform1i(Q.pm,o.m)}gl.bindVertexArray(o.g.va);gl.drawElements(gl.TRIANGLES,o.g.n,gl.UNSIGNED_INT,0)}};
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);dr(SB,SP,true);gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,tx);dr(PB,PP,false);
@@ -617,7 +644,9 @@ function paint(){
   AV.amt.fill(0);
   if(sumM) sumM.forEach(function(m){ AV.amt[m] = 1; });
   else { PLAN[cur].ex.forEach(function(e){ if(S.done[key(cur, e.id)]) E[animOf(e)].m.forEach(function(m){ AV.amt[m] = .42; }); }); E[fig].m.forEach(function(m){ AV.amt[m] = 1; }); }
-  Object.assign(AV.cam, {yaw: yaw, dist: r[1][2] * 1.12, sx: intro ? 0 : -.07 * shift, sy: .07}); AV.draw(r[0].props, r[0].opt);
+  Object.assign(AV.cam, {yaw: yaw, dist: r[1][2] * 1.12, sx: -.07 * shift, sy: .07});
+  if(intro) introCam(intro.t);
+  AV.draw(r[0].props, r[0].opt);
 }
 var shift = 1;
 /* miniatura: desenha no próprio palco e copia, uma por quadro */
@@ -636,13 +665,14 @@ function tick(t){
   raf = 0; if(!E || !fig) return;
   var dt = Math.min(.05, (t - lastT) / 1000 || .016), live = false; lastT = t;
   if(intro){
-    intro.t += dt; var p = Math.min(1, intro.t / 1.5); AV.cut = -1 + 23 * (p * p * (3 - 2 * p));
-    if(intro.t > 1.35) clock += dt; if(intro.t > 1.75) endIntro(); live = true;
+    intro.t += dt; clock += dt; live = true;
+    if(intro.t > (RM ? .1 : 1.5)) document.body.classList.add("named");
+    if(intro.t > (RM ? 1.6 : 3.1)) endIntro();
   } else {
     if(shift < 1){ shift = Math.min(1, shift + dt * 1.8); live = true; }
     if(play){ clock += dt; live = true; if(clock > 28.8){ play = false; clock = 0; ppu(); } }   /* 8 repetições e descansa, para poupar bateria */
   }
-  if(!drag){ var h = Math.min(dt, .033); if(sumM && !RM) tgt += dt * .5; vel += ((tgt - yaw) * (intro ? 14 : 46) - vel * (intro ? 7.5 : 13.5)) * h; yaw += vel * h; if(Math.abs(tgt - yaw) > .0005 || Math.abs(vel) > .0005) live = true; }
+  if(!drag && !intro){ var h = Math.min(dt, .033); if(sumM && !RM) tgt += dt * .5; vel += ((tgt - yaw) * 46 - vel * 13.5) * h; yaw += vel * h; if(Math.abs(tgt - yaw) > .0005 || Math.abs(vel) > .0005) live = true; }
   if(!intro){ var m = lack(); if(m){ makeThumb(m); thumbs(); live = true; } }
   paint(); if((live || drag) && seen && !document.hidden) wake();
 }
@@ -651,11 +681,11 @@ function ppu(){ $("pp").innerHTML = ic(play ? "M7 4.5v11M13 4.5v11" : "M7 4.5l8 
 $("pp").onclick = function(){ play = !play; ppu(); wake(); };
 /* some, troca, aparece girando para o melhor ângulo */
 function showFig(force){
-  if(!E) return; var n = sumM ? "idle" : animOf(PLAN[cur].ex[ci]);
+  if(!E) return; var n = sumM || intro ? "idle" : animOf(PLAN[cur].ex[ci]);
   if(n === fig && !force){ wake(); return; }
   clearTimeout(fade); cv.classList.remove("in");
   fade = setTimeout(function(){
-    fig = n; clock = 0; drag = null; play = !RM; ppu(); tgt = E[n].cam[0]; yaw = RM ? tgt : tgt - (intro ? 1.1 : .55); vel = 0; wake();
+    fig = n; clock = 0; drag = null; play = !RM; ppu(); tgt = E[n].cam[0]; yaw = RM ? tgt : tgt - .55; vel = 0; wake();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ cv.classList.add("in"); }); });
   }, fig ? 150 : 0);
 }
@@ -675,8 +705,30 @@ function noFig(){ $("nofig").hidden = false; $("pp").hidden = true; if(intro) en
 
 /* ---------- abertura ---------- */
 function introOn(){ try { return localStorage.getItem("treino-intro") !== "0"; } catch(e){ return true; } }
-function startIntro(){ intro = {t: 0}; shift = 0; document.body.classList.add("intro"); clearTimeout(startIntro.w); startIntro.w = setTimeout(function(){ if(!E) endIntro(); }, 3000); }
-function endIntro(){ if(!intro) return; intro = null; if(AV) AV.cut = 99; document.body.classList.remove("intro"); wake(); }
+/* close no rosto em gesso, a cor sobe até o cabelo, a câmera recua, o nome entra e o treino do dia aparece */
+function ez(x){ x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (6 * x - 15) + 10); }
+function introCam(t){
+  var a = RM ? 1 : ez((t - 1.3) / 1.35), s = RM ? 1 : ez(t / 1.7);
+  cv.style.setProperty("--m", (32 * (1 - a * a * a)).toFixed(1) + "%");
+  AV.cut = RM || t > 1.6 ? 99 : 11.6 + 8 * ez((t - .25) / 1.2);
+  Object.assign(AV.cam, {yaw: 1.05 - .85 * s + .22 * a, pitch: .02 + .03 * a, dist: 15.5 * Math.pow(56 / 15.5, a), at: [0, 16.75 - 7.95 * a, .3 * (1 - a)], sx: 0, sy: .07 * a});
+}
+function startIntro(){
+  intro = {t: 0}; shift = 0; document.body.classList.remove("named"); document.body.classList.add("intro");
+  clearTimeout(startIntro.w); clearTimeout(startIntro.n);
+  startIntro.n = setTimeout(function(){ if(intro && !E) document.body.classList.add("named"); }, 900);
+  startIntro.w = setTimeout(function(){ if(!E) endIntro(); }, 7000);
+}
+function endIntro(){ if(!intro) return; intro = null; if(AV) AV.cut = 99; document.body.classList.remove("intro", "named"); showFig(); wake(); }
+/* toca sempre que o app abre ou volta depois de meia hora; só não interrompe um treino em andamento */
+function introDue(){
+  var away = 1e12; try { away = Date.now() - (+localStorage.getItem("treino-saiu") || 0); } catch(e){}
+  return introOn() && !(Object.keys(S.done).length > 0 && away < 6e5);
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){ try { localStorage.setItem("treino-saiu", String(Date.now())); } catch(e){} startIntro.h = Date.now(); if(intro) endIntro(); }
+  else if(startIntro.h && Date.now() - startIntro.h > 18e5 && introDue() && view === "train" && !sumM && E){ startIntro(); scrollTo(0, 0); showFig(true); }
+});
 document.addEventListener("pointerdown", function(e){ if(intro){ e.preventDefault(); endIntro(); } }, true);
 
 /* ---------- treino ---------- */
@@ -1139,7 +1191,7 @@ function renderSet(){
   var c4 = setCard("Abertura", "A figura ganha vida quando você abre o app. Um toque na tela pula."), tg = el("button", "tgl", "Mostrar ao abrir"); tg.appendChild(el("i"));
   tg.setAttribute("role", "switch"); tg.setAttribute("aria-checked", introOn() ? "true" : "false");
   tg.onclick = function(){ try { localStorage.setItem("treino-intro", introOn() ? "0" : "1"); } catch(e){} tg.setAttribute("aria-checked", introOn() ? "true" : "false"); };
-  c4.appendChild(tg); if(!RM){ var vw = el("button", "setb press", "Ver agora"); vw.onclick = function(){ view = "train"; startIntro(); render(true); scrollTo(0, 0); showFig(true); }; c4.appendChild(vw); } b.appendChild(c4);
+  c4.appendChild(tg); { var vw = el("button", "setb press", "Ver agora"); vw.onclick = function(){ view = "train"; startIntro(); render(true); scrollTo(0, 0); showFig(true); }; c4.appendChild(vw); } b.appendChild(c4);
   b.appendChild(el("div", "setfoot", "Funciona sem internet depois de aberto uma vez."));
 }
 function render(animate){
@@ -1207,7 +1259,7 @@ document.addEventListener("visibilitychange", function(){
 });
 
 cur = startDay();
-(function(){ var skip = RM || !introOn() || Object.keys(S.done).length > 0; try { if(sessionStorage.getItem("treino-abriu")) skip = true; sessionStorage.setItem("treino-abriu", "1"); } catch(e){} if(!skip) startIntro(); })();
+if(introDue()) startIntro();
 ppu(); render(true); loadFig();
 try { if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}
 try { if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){}

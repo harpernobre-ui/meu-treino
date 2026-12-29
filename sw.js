@@ -1,5 +1,5 @@
-const V = "treino-v3";
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "av/body-1.gz", "av/shirt-1.gz"];
+const V = "treino-v4";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "av/body-2.gz", "av/shirt-2.gz", "av/face-2.jpg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* Tenta a rede primeiro; com sinal ruim (academia), usa a cópia salva depois de 2,5 s. */
