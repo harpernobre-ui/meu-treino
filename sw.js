@@ -1,6 +1,6 @@
-const V = "treino-v8";
+const V = "treino-v9";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-android.png"];
-const MEDIA = ["musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4", "abre.mp4"];
+const MEDIA = ["abre.bin", "musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f);
 /* ignora a cópia do navegador para não guardar arquivo antigo */
 const novo = u => new Request(u, { cache: "reload" });
 /* o essencial precisa entrar; fotos e vídeos entram se der e completam depois */
@@ -22,7 +22,7 @@ async function media(req) {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
-  if (u.origin === location.origin && /\.(mp4|jpg)$/.test(u.pathname)) { e.respondWith(media(e.request).catch(() => Response.error())); return; }
+  if (u.origin === location.origin && /\.(mp4|jpg|bin)$/.test(u.pathname)) { e.respondWith(media(e.request).catch(() => Response.error())); return; }
   const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(V).then(c => c.put(e.request, copy)).catch(() => {}); } return r; });
   const saved = () => caches.match(e.request).then(m => m || (e.request.mode === "navigate" ? caches.match("index.html") : undefined));
   const slow = new Promise(ok => setTimeout(ok, 2500)).then(saved).then(m => m || net);
