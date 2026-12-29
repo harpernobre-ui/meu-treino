@@ -20,7 +20,7 @@
   color-scheme:dark;
   --bg:#0e1215; --s1:#151b1f; --s2:#1c2328; --line:#263036; --bar:#33414a;
   --tx:#eceae3; --mut:#8a969c; --dim:#5c676d;
-  --sw:#5cb5df; --pl:#b99cf0;
+  --rn:#e6c35c; --sw:#5cb5df; --pl:#b99cf0;
   --acc:#f26b3a; --acc-ink:#1a0c06; --ok:#7bc8a0; --bad:#e8786d;
   --display:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;
   --body:"Instrument Sans",-apple-system,"SF Pro Text",system-ui,sans-serif;
@@ -85,7 +85,7 @@ h1,h2,h3,p{margin:0}
 /* hero */
 .hero{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:16px}
 .letter{font-family:var(--display);font-weight:700;font-size:92px;line-height:.8;color:var(--acc);letter-spacing:-1px;padding-top:6px}
-.letter.sw{color:var(--sw)} .letter.pl{color:var(--pl)} .letter.both{color:var(--sw);font-size:50px;letter-spacing:-.5px;padding-top:14px}
+.letter.rn{color:var(--rn)} .letter.sw{color:var(--sw)} .letter.pl{color:var(--pl)} .letter.both{color:var(--sw);font-size:50px;letter-spacing:-.5px;padding-top:14px}
 .hero h1{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.02;letter-spacing:.2px;text-wrap:balance}
 .hero p{font-size:13px;color:var(--mut);margin-top:6px}
 .ring{width:64px;height:64px;position:relative}
@@ -102,6 +102,7 @@ h1,h2,h3,p{margin:0}
 .wd span{font-size:11px;letter-spacing:.8px;color:var(--dim);text-transform:uppercase}
 .wd i{position:relative;width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:17px;font-style:normal;color:var(--mut)}
 .wd.did i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.wd.did.rn i{background:var(--rn);border-color:var(--rn)}
 .wd.did.sw i{background:var(--sw);border-color:var(--sw)}
 .wd.did.pl i{background:var(--pl);border-color:var(--pl)}
 .wd.today i{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--mut)}
@@ -136,16 +137,16 @@ details.sess summary::-webkit-details-marker{display:none}
 
 /* seletor de treino */
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
-.chips2{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-bottom:22px}
-.chip2{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:11px 8px;font-size:13px;color:var(--mut);cursor:pointer}
+.chips2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.chip2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 4px;font-size:12px;color:var(--mut);cursor:pointer;min-width:0}
 .chip2 b{font-family:var(--display);font-weight:700;font-size:19px;line-height:1}
-.chip2 b.sw{color:var(--sw)} .chip2 b.pl{color:var(--pl)}
+.chip2 b.rn{color:var(--rn)} .chip2 b.sw{color:var(--sw)} .chip2 b.pl{color:var(--pl)}
 .chip2.on{background:var(--s2);border-color:#3a464d;color:var(--tx)}
 .today{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .today .tl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-right:2px}
 .tp{display:inline-flex;align-items:center;gap:7px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 8px;font-size:12.5px}
 .tp b{font-family:var(--display);font-weight:700;font-size:16px;line-height:1;color:var(--acc)}
-.tp.sw b,.tp.both b{color:var(--sw)} .tp.pl b{color:var(--pl)}
+.tp.rn b{color:var(--rn)} .tp.sw b,.tp.both b{color:var(--sw)} .tp.pl b{color:var(--pl)}
 .chip{position:relative;overflow:hidden;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 0 12px;text-align:center;cursor:pointer;color:var(--mut)}
 .chip b{display:block;font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--tx)}
 .chip small{display:block;font-size:11px;margin-top:3px}
@@ -225,6 +226,8 @@ body.tm{padding-bottom:calc(env(safe-area-inset-bottom) + 250px)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
 .trio div{padding:14px 0 14px 14px;border-left:1px solid var(--line)}
 .trio div:first-child{padding-left:0;border-left:0}
+.trio.aq div:nth-child(3n+1){padding-left:0;border-left:0}
+.trio.aq div:nth-child(n+4){border-top:1px solid var(--line)}
 .trio.aq b small{font-family:var(--body);font-size:13px;font-weight:400;color:var(--mut);margin-left:3px}
 .trio b{display:block;font-family:var(--display);font-weight:600;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .trio span{font-size:12px;color:var(--mut)}
@@ -323,7 +326,7 @@ body.tm{padding-bottom:calc(env(safe-area-inset-bottom) + 250px)}
 <section id="vStats" hidden>
   <div class="big"><b id="sTot">0</b><span>treinos de<br>musculação</span></div>
   <div class="trio" id="trio"></div>
-  <div class="sec"><h2>Natação e pilates</h2><div class="trio aq" id="aq"></div></div>
+  <div class="sec"><h2>Natação, pilates e corrida</h2><div class="trio aq" id="aq"></div></div>
   <div class="sec"><h2>Consistência <small>últimas 12 semanas</small></h2><div id="chH"></div></div>
   <div class="sec"><h2>Treinos por semana <small>meta de 3</small></h2><div id="chW"></div></div>
   <div class="sec"><h2>Carga por exercício</h2><div class="sel"><select id="selEx" aria-label="Exercício"></select></div><div id="chL"></div><div class="cap" id="chLc"></div></div>
@@ -383,6 +386,9 @@ PLAN.N = {title:"Natação", short:"Natação", ex:[
 PLAN.P = {title:"Pilates", short:"Pilates", ex:[
   {id:"pilates-aula", n:"Aula de Pilates", s:"Aula", r:0, unit:"min", src:"P", tip:"A duração é opcional. Marque como feito ao terminar a aula.", alt:"Sem aula: faça a sequência de alongamento em casa."}
 ]};
+PLAN.R = {title:"Corrida", short:"Corrida", ex:[
+  {id:"corrida-km", n:"Corrida", s:"Livre", r:0, unit:"km", src:"R", tip:"Anote a distância total. Pode usar vírgula, ex.: 5,5.", alt:"Sem esteira ou rua livre? Faça um rodagem leve pelo tempo e anote o km aproximado."}
+]};
 PLAN.NP = {title:"Natação + Pilates", short:"Os dois", ex:[PLAN.N.ex[0], PLAN.P.ex[0]]};
 var DEFAULT = JSON.parse(JSON.stringify({A: PLAN.A, B: PLAN.B, C: PLAN.C, D: PLAN.D}));
 function applyCustom(){
@@ -391,7 +397,7 @@ function applyCustom(){
     PLAN[k] = c && Array.isArray(c.ex) && c.ex.length ? JSON.parse(JSON.stringify(c)) : JSON.parse(JSON.stringify(DEFAULT[k]));
   });
 }
-var STR = {A:1, B:1, C:1, D:1}, ALLK = ["A","B","C","D","N","P","NP"];
+var STR = {A:1, B:1, C:1, D:1}, ALLK = ["A","B","C","D","N","P","R","NP"];
 function isStr(h){ return !!STR[h.day]; }
 function unitOf(e){ return e.unit || "kg"; }
 function unitById(id){ for(var k in PLAN){ for(var i = 0; i < PLAN[k].ex.length; i++){ if(PLAN[k].ex[i].id === id) return unitOf(PLAN[k].ex[i]); } } return "kg"; }
@@ -538,8 +544,9 @@ function renderWeek(){
       var c = el("div", "wd" + (es.length ? " did" : "") + (d === TODAY ? " today" : "") + (selDate === d ? " sel" : ""));
       c.appendChild(el("span", null, L[i]));
       var stE = es.filter(isStr), hasN = es.some(function(h){ return h.day === "N"; });
-      if(es.length && !stE.length) c.className += hasN ? " sw" : " pl";
-      var b = el("i", null, es.length ? (stE.length ? stE[stE.length - 1].day : (hasN ? "N" : "P")) : "");
+      var oth = es.filter(function(h){ return !isStr(h); }), od = oth.length ? oth[oth.length - 1].day : "";
+      if(oth.length && !stE.length) c.className += od === "N" ? " sw" : (od === "R" ? " rn" : " pl");
+      var b = el("i", null, es.length ? (stE.length ? stE[stE.length - 1].day : od) : "");
       if(es.length > 1) b.appendChild(el("sup", null, String(es.length)));
       c.appendChild(b);
       if(es.length){ c.onclick = function(){ selDate = (selDate === d) ? null : d; renderWeek(); renderSess(true); }; }
@@ -547,10 +554,10 @@ function renderWeek(){
     })(i);
   }
   var inW = S.hist.filter(function(h){ return weekStart(h.date) === base; });
-  var n = inW.filter(isStr).length, nN = inW.filter(function(h){ return h.day === "N"; }).length, nP = inW.filter(function(h){ return h.day === "P"; }).length;
+  var n = inW.filter(isStr).length, nN = inW.filter(function(h){ return h.day === "N"; }).length, nP = inW.filter(function(h){ return h.day === "P"; }).length, nR = inW.filter(function(h){ return h.day === "R"; }).length;
   $("wname").textContent = weekOff === 0 ? "Esta semana" : (weekOff === 1 ? "Semana passada" : fmtDate(base) + " – " + fmtDate(addDays(base, 6)));
   $("wlbl").innerHTML = ""; $("wlbl").appendChild(el("b", null, String(n)));
-  $("wlbl").appendChild(document.createTextNode((n === 1 ? " treino" : " treinos") + (nN ? " · " + nN + " natação" : "") + (nP ? " · " + nP + " pilates" : "")));
+  $("wlbl").appendChild(document.createTextNode((n === 1 ? " treino" : " treinos") + (nN ? " · " + nN + " natação" : "") + (nP ? " · " + nP + " pilates" : "") + (nR ? " · " + nR + (nR === 1 ? " corrida" : " corridas") : "")));
   $("wpct").textContent = n >= goalV() ? "meta de " + goalV() + " cumprida" : (weekOff === 0 ? "faltam " + (goalV() - n) + " para a meta" : "abaixo da meta");
   var earliest = S.hist.length ? weekStart(S.hist[0].date) : WK;
   $("wprev").disabled = base <= earliest;
@@ -607,9 +614,9 @@ function renderToday(){
       p = el("span", "tp both"); p.appendChild(el("b", null, "N+P"));
       p.appendChild(document.createTextNode("Natação" + (h.day === "N" ? meters(h) : meters(nh)) + " + Pilates")); i += 2;
     } else {
-      p = el("span", "tp" + (h.day === "N" ? " sw" : (h.day === "P" ? " pl" : "")));
+      p = el("span", "tp" + (h.day === "N" ? " sw" : (h.day === "P" ? " pl" : (h.day === "R" ? " rn" : ""))));
       p.appendChild(el("b", null, h.day));
-      p.appendChild(document.createTextNode(STR[h.day] ? PLAN[h.day].short : (h.day === "N" ? "Natação" + meters(h) : "Pilates"))); i++;
+      p.appendChild(document.createTextNode(STR[h.day] ? PLAN[h.day].short : (h.day === "N" ? "Natação" + meters(h) : (h.day === "R" ? "Corrida" + (h.w && h.w["corrida-km"] ? " " + fmtN(h.w["corrida-km"]) + " km" : "") : "Pilates")))); i++;
     }
     host.appendChild(p);
   }
@@ -627,7 +634,7 @@ function renderChips(){
     t.appendChild(b);
   });
   var t2 = $("tabs2"); t2.innerHTML = "";
-  [["N", "Natação", "sw", "N"], ["P", "Pilates", "pl", "P"], ["NP", "Os dois", "sw", "N+P"]].forEach(function(o){
+  [["N", "Natação", "sw", "N"], ["P", "Pilates", "pl", "P"], ["R", "Corrida", "rn", "R"]].forEach(function(o){
     var b2 = el("button", "chip2 press" + (o[0] === cur ? " on" : ""));
     b2.appendChild(el("b", o[2], o[3])); b2.appendChild(document.createTextNode(o[1]));
     b2.setAttribute("aria-label", o[0] === "NP" ? "Natação e pilates juntos" : o[1]);
@@ -660,9 +667,9 @@ var ICON_CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></s
 function renderTrain(animate){
   var isS = !!STR[cur], N = PLAN[cur].ex.length, nx = nextDay();
   $("hl").textContent = cur === "NP" ? "N+P" : cur;
-  $("hl").className = "letter" + (cur === "N" ? " sw" : (cur === "P" ? " pl" : (cur === "NP" ? " both" : "")));
+  $("hl").className = "letter" + (cur === "N" ? " sw" : (cur === "P" ? " pl" : (cur === "NP" ? " both" : (cur === "R" ? " rn" : ""))));
   $("ht").textContent = PLAN[cur].title;
-  $("hs").textContent = isS ? N + " exercícios · ~" + estMin(cur) + " min" : (cur === "N" ? "Anote os metros nadados" : (cur === "P" ? "Marque a aula e, se quiser, os minutos" : "Marque os dois e anote metros e minutos"));
+  $("hs").textContent = isS ? N + " exercícios · ~" + estMin(cur) + " min" : (cur === "N" ? "Anote os metros nadados" : (cur === "P" ? "Marque a aula e, se quiser, os minutos" : (cur === "R" ? "Anote os quilômetros corridos" : "Marque os dois e anote metros e minutos")));
   var hn = $("hn");
   if(isS && nx !== cur){ hn.hidden = false; hn.textContent = "Da vez: treino " + nx + " (" + PLAN[nx].short + ") →"; hn.onclick = function(){ pick(nx); }; }
   else if(!isS){ hn.hidden = false; hn.textContent = "Musculação da vez: treino " + nx + " →"; hn.onclick = function(){ pick(nx); }; }
@@ -819,9 +826,14 @@ function renderCounters(){
 }
 function renderAq(){
   var box = $("aq"); box.innerHTML = "";
-  var m = 0, nN = 0, nP = 0;
-  S.hist.forEach(function(h){ if(h.day === "N"){ nN++; if(h.w && h.w["nat-metros"]) m += h.w["nat-metros"]; } else if(h.day === "P") nP++; });
-  [[thou(m), "metros nadados", "m"], [String(nN), "natações"], [String(nP), "aulas de pilates"]].forEach(function(it){
+  var m = 0, nN = 0, nP = 0, km = 0, nR = 0, mx = 0;
+  S.hist.forEach(function(h){
+    if(h.day === "N"){ nN++; if(h.w && h.w["nat-metros"]) m += h.w["nat-metros"]; }
+    else if(h.day === "P") nP++;
+    else if(h.day === "R"){ nR++; var k = h.w && h.w["corrida-km"]; if(k){ km += k; if(k > mx) mx = k; } }
+  });
+  function r1(x){ return fmtN(Math.round(x * 10) / 10); }
+  [[thou(m), "metros nadados", "m"], [String(nN), "natações"], [String(nP), "aulas de pilates"], [r1(km), "km corridos", "km"], [String(nR), "corridas"], [r1(mx), "maior corrida", "km"]].forEach(function(it){
     var d = el("div"), b = el("b", null, it[0]); if(it[2]) b.appendChild(el("small", null, it[2]));
     d.appendChild(b); d.appendChild(el("span", null, it[1])); box.appendChild(d);
   });
@@ -865,7 +877,7 @@ function expSeries(id){
 }
 function allEx(){
   var seen = {}, out = [];
-  ["A","B","C","D","N","P"].forEach(function(k){ PLAN[k].ex.forEach(function(e){ if(!seen[e.id]){ seen[e.id] = 1; out.push({id: e.id, n: e.n, g: k}); } }); });
+  ["A","B","C","D","N","P","R"].forEach(function(k){ PLAN[k].ex.forEach(function(e){ if(!seen[e.id]){ seen[e.id] = 1; out.push({id: e.id, n: e.n, g: k}); } }); });
   return out;
 }
 function renderLine(){
