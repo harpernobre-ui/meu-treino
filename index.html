@@ -239,7 +239,7 @@ html[data-cor=gelo]{--blue:#b7e0f6;--ar:183,224,246;--lr:74,136,170;--bar:rgba(1
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* fotos no formato dos cartões: o músculo fica inteiro à direita */
 .faixa{height:92px;background:var(--bg)}.faixa img{object-position:100% 50%}.faixa::after{background:none}.faixa span{padding-top:14px}.faixa.on{height:104px}.faixa.on span{padding-top:20px}.faixa.on img{left:auto;right:44px;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
-.trio3 img{height:auto;aspect-ratio:3/2}
+.faixa small:empty{display:none}.faixa:not(.on) span:has(small:empty){padding-top:22px}
 .home .film video,.reg .film video{object-position:50% 0}.home .film::after,.reg .film::after{background:linear-gradient(rgba(9,3,3,.45),transparent 22%,transparent 50%,rgba(9,3,3,.7) 74%,var(--bg))}
 </style>
 </head>
@@ -727,20 +727,21 @@ tr(){const L=ex(),e=L[U.i]||L[0],n=setsOf(e),f=feitas(e);return`<div class="trai
  ${kgBox(e.id,val(e),"kg","carga")}<p class="dl">${delta(e)}</p><p class="reps">${esc(e.s)}${e.r?` · descanso ${e.r} s`:""}</p>
  <div class="sets ${U.novo?"vai":""}" style="--p:${f/n*100}%;--de:${Math.max(0,f-1)/n*100}%">${f?`<i class="cheio"></i>`:""}${Array.from({length:n},(_,k)=>`<button data-set="${k}" class="${k<f?"d":k===f?"nx":""} ${U.novo===e.id+":"+k?"novo":""}" aria-pressed="${k<f}" aria-label="Série ${k+1}">${k<f?ic.ck:""}Série ${k+1}</button>`).join("")}</div>
  <div class="links"><button class="lnk" data-a="alt" aria-haspopup="dialog">Aparelho ocupado?</button>${real(e)}</div>${L.length>1?`<button class="op" data-i="${(U.i+1)%L.length}"><span><small>Depois</small>${esc(L[(U.i+1)%L.length].n)}</span>${ic.rt}</button>`:""}${extras()}</div></div>`}};
+const ativ=()=>CAT.slice(1).map((x,i)=>{const u=last(x.k);return`<button class="faixa" data-reg="${i+1}"><img src="cenas/l${x.id}.jpg" alt=""><span><small>${u?quando(u.date):""}</small><b>${x.n}</b><em>${x.f.length>1?"Distância e tempo":"Duração da aula"}</em></span></button>`}).join("");
 const V={
-home(){const n=weekCount(),g=goalV(),c=capa(),k=U.pick=live()||nextDay(),u=S.hist[S.hist.length-1],st=streak(),mes=S.hist.filter(h=>h.date.slice(0,7)===TODAY.slice(0,7)).length;
+home(){const n=weekCount(),g=goalV(),k=U.pick=live()||nextDay(),c=capa(),u=S.hist[S.hist.length-1],st=streak(),mes=S.hist.filter(h=>h.date.slice(0,7)===TODAY.slice(0,7)).length;
  const ev=ABC.flatMap(d=>PLAN[d].ex).map(e=>{const p=expSeries(e.id).filter(x=>x.v>0);return p.length>1?{e,d:p[p.length-1].v-p[0].v,v:p[p.length-1].v}:null}).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).filter((x,i,l)=>l.findIndex(y=>y.e.id===x.e.id)===i).slice(0,3);
  return`<h1 class="sr">Início</h1><div class="bar"><div class="lg" role="img" aria-label="Meu Treino">${LOGO}</div><span class="hojed">${DAYN[pd(TODAY).getDay()]}, ${fmtDate(TODAY)}</span></div><div class="px">
  <div class="semana"><div class="meta7"><b>${nf(n,0)}<small>/${g}</small></b><span>${n>=g?"Meta cumprida":g-n===1?"Falta 1 treino":`Faltam ${g-n} treinos`}<em>${mes} atividades no mês${st>1?` · ${st} semanas na meta`:""}</em></span></div>${semana_()}</div>
  <p class="lab">${mexidos(k)?"Continue de onde parou":"Seu próximo treino"}</p><button class="faixa on" data-go="${k}"><img src="cenas/c${k}.jpg" alt=""><span><small>${c.kick}</small><b>${k} · ${c.h}</b><em>${PLAN[k].ex.length} exercícios · ${estMin(k)} min</em></span></button>
- <p class="lab">Registrar rápido</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/c${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div>
+ <p class="lab">Registrar rápido</p>${ativ()}
  ${ev.length?`<p class="lab">Cargas que subiram</p>${ev.map(x=>`<button class="sobe" data-ex="${x.e.id}"><span>${esc(x.e.n)}</span><b>${fmtN(x.v)} kg<small>+${fmtN(x.d)}</small></b></button>`).join("")}`:""}
  ${u?`<p class="lab">Última atividade</p><button class="sobe" data-dia="${u.date}"><span>${esc(PLAN[u.day]?PLAN[u.day].title:u.day)}</span><b><small>${quando(u.date)}</small></b></button>`:""}</div>`},
 treinos(){const k=U.pick=live()||nextDay(),c=capa(),n=mexidos(k);return`<div class="home"><h1 class="sr">Treinos</h1><div class="film"><video src="cenas/t${k}.mp4" poster="cenas/t${k}.jpg" autoplay muted loop playsinline></video>
  <div class="over"><div class="lg" role="img" aria-label="Meu Treino">${LOGO}</div>${meta_()}</div>
  <div class="low"><p class="kick">${c.kick}</p><h1>${c.h}</h1><p class="meta">${c.meta}</p><button class="btn red" data-go="${k}" id="cb"><span class="bola"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.300v9.400c0 .6.7 1 1.200.6l7-4.700c.4-.3.4-.9 0-1.200l-7-4.700C2.700.300 2 .700 2 1.300z"/></svg></span>${c.cta}</button></div></div>
  <div class="px"><p class="lab">Outros treinos</p>${ABC.filter(x=>x!==k).map(x=>{const u=last(x);return`<button class="faixa" data-go="${x}"><img src="cenas/c${x}.jpg" alt=""><span><small>${u?quando(u.date):""}</small><b>${x} · ${esc(PLAN[x].short)}</b><em>${PLAN[x].ex.length} exercícios · ${estMin(x)} min</em></span></button>`}).join("")}
- <p class="lab">Outras atividades</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/c${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div></div></div>`},
+ <p class="lab">Outras atividades</p>${ativ()}</div></div>`},
 exs(){const vis=new Set(),itens=ABC.filter(d=>!U.f||U.f===d).flatMap(d=>PLAN[d].ex.map(e=>({e,d}))).filter(x=>!vis.has(x.e.id)&&vis.add(x.e.id));return`<div class="px top"><h1>Exercícios</h1>
  <input class="busca" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício" value="${esc(U.q||"")}">
  <div class="filtro">${[["","Todos"],...ABC.map(d=>[d,d+" · "+PLAN[d].short])].map(x=>`<button data-f="${x[0]}" class="${(U.f||"")===x[0]?"on":""}">${esc(x[1])}</button>`).join("")}</div>
