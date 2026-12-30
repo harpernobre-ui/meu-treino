@@ -1,4 +1,4 @@
-const V = "treino-v24";
+const V = "treino-v25";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-android.png"];
 const MEDIA = ["abre.mp4", "abre.bin", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "cA.jpg", "cB.jpg", "cC.jpg", "cD.jpg", "lnat.jpg", "lpil.jpg", "lcor.jpg", "tA.jpg", "tA.mp4", "tB.jpg", "tB.mp4", "tC.jpg", "tC.mp4", "tD.jpg", "tD.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f)
   .concat(["puxada-frontal", "remada-apoiada", "remada-baixa", "face-pull", "rosca-direta", "rosca-martelo", "rosca-alternada", "supino-reto", "supino-inclinado", "desenvolvimento", "elevacao-lateral", "crossover", "triceps-corda", "triceps-testa", "leg-press", "stiff", "hip-thrust", "extensora", "flexora", "abducao", "panturrilha", "barra-fixa", "flexao", "remada-curvada"].flatMap(f => ["cenas/exercicios/" + f + ".jpg", "cenas/exercicios/" + f + ".mp4"]));
@@ -6,7 +6,7 @@ const MEDIA = ["abre.mp4", "abre.bin", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg"
 const novo = u => new Request(u, { cache: "reload" });
 /* o essencial precisa entrar; fotos e vídeos entram se der e completam depois */
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(novo)).then(() => Promise.allSettled(MEDIA.map(m => c.add(novo(m)))))).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k.startsWith("treino-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* mídia: cópia salva primeiro. O iPhone pede vídeo em partes e exige resposta 206. */
 async function media(req) {
   const c = await caches.open(V), url = req.url.split("?")[0];
@@ -23,6 +23,7 @@ async function media(req) {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
+  if (u.href.startsWith(new URL("ergue/", self.registration.scope).href)) return;
   if (u.origin === location.origin && /\.(mp4|jpg|bin)$/.test(u.pathname)) { e.respondWith(media(e.request).catch(() => Response.error())); return; }
   const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(V).then(c => c.put(e.request, copy)).catch(() => {}); } return r; });
   const saved = () => caches.match(e.request).then(m => m || (e.request.mode === "navigate" ? caches.match("index.html") : undefined));
