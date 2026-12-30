@@ -1,6 +1,6 @@
-const V = "treino-v21";
+const V = "treino-v22";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-android.png"];
-const MEDIA = ["abre.bin", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "cA.jpg", "cB.jpg", "cC.jpg", "cD.jpg", "cnat.jpg", "cpil.jpg", "ccor.jpg", "tA.jpg", "tA.mp4", "tB.jpg", "tB.mp4", "tC.jpg", "tC.mp4", "tD.jpg", "tD.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f)
+const MEDIA = ["abre.mp4", "abre.bin", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "cA.jpg", "cB.jpg", "cC.jpg", "cD.jpg", "cnat.jpg", "cpil.jpg", "ccor.jpg", "tA.jpg", "tA.mp4", "tB.jpg", "tB.mp4", "tC.jpg", "tC.mp4", "tD.jpg", "tD.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f)
   .concat(["puxada-frontal", "remada-apoiada", "remada-baixa", "face-pull", "rosca-direta", "rosca-martelo", "rosca-alternada", "supino-reto", "supino-inclinado", "desenvolvimento", "elevacao-lateral", "crossover", "triceps-corda", "triceps-testa", "leg-press", "stiff", "hip-thrust", "extensora", "flexora", "abducao", "panturrilha", "barra-fixa", "flexao", "remada-curvada"].flatMap(f => ["cenas/exercicios/" + f + ".jpg", "cenas/exercicios/" + f + ".mp4"]));
 /* ignora a cópia do navegador para não guardar arquivo antigo */
 const novo = u => new Request(u, { cache: "reload" });
