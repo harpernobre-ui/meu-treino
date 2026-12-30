@@ -235,6 +235,10 @@ html[data-cor=cobalto]{--blue:#7fa8ff;--ar:127,168,255;--lr:38,74,176;--bar:rgba
 html[data-cor=gelo]{--blue:#b7e0f6;--ar:183,224,246;--lr:74,136,170;--bar:rgba(183,224,246,.42);--ok:#b7e0f6}
 .cores{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.cores button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 0;font-size:12.5px;color:var(--mut)}.cores i{width:42px;height:42px;border-radius:50%;background:linear-gradient(115deg,#e30b21 0 34%,#090303 34% 58%,var(--c) 58%);box-shadow:var(--fio)}.cores .on{color:var(--ink)}.cores .on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* fotos no formato dos cartões: o músculo fica inteiro à direita */
+.faixa{height:92px;background:var(--bg)}.faixa img{object-position:100% 50%}.faixa::after{background:none}.faixa span{padding-top:14px}.faixa.on{height:104px}.faixa.on span{padding-top:20px}.faixa.on img{left:auto;right:44px;width:100%}
+.trio3 img{height:auto;aspect-ratio:3/2}
+.home .film video,.reg .film video{object-position:50% 0}.home .film::after,.reg .film::after{background:linear-gradient(rgba(9,3,3,.45),transparent 22%,transparent 50%,rgba(9,3,3,.7) 74%,var(--bg))}
 </style>
 </head>
 <body>
@@ -726,15 +730,15 @@ home(){const n=weekCount(),g=goalV(),c=capa(),k=U.pick=live()||nextDay(),u=S.his
  const ev=ABC.flatMap(d=>PLAN[d].ex).map(e=>{const p=expSeries(e.id).filter(x=>x.v>0);return p.length>1?{e,d:p[p.length-1].v-p[0].v,v:p[p.length-1].v}:null}).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).filter((x,i,l)=>l.findIndex(y=>y.e.id===x.e.id)===i).slice(0,3);
  return`<h1 class="sr">Início</h1><div class="bar"><div class="lg" role="img" aria-label="Self Made Man">${LOGO}</div><span class="hojed">${DAYN[pd(TODAY).getDay()]}, ${fmtDate(TODAY)}</span></div><div class="px">
  <div class="semana"><div class="meta7"><b>${nf(n,0)}<small>/${g}</small></b><span>${n>=g?"Meta cumprida":g-n===1?"Falta 1 treino":`Faltam ${g-n} treinos`}<em>${mes} atividades no mês${st>1?` · ${st} semanas na meta`:""}</em></span></div>${semana_()}</div>
- <p class="lab">${mexidos(k)?"Continue de onde parou":"Seu próximo treino"}</p><button class="faixa on" data-go="${k}"><img src="cenas/s${k}.jpg" alt=""><span><small>${c.kick}</small><b>${k} · ${c.h}</b><em>${PLAN[k].ex.length} exercícios · ${estMin(k)} min</em></span></button>
- <p class="lab">Registrar rápido</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div>
+ <p class="lab">${mexidos(k)?"Continue de onde parou":"Seu próximo treino"}</p><button class="faixa on" data-go="${k}"><img src="cenas/c${k}.jpg" alt=""><span><small>${c.kick}</small><b>${k} · ${c.h}</b><em>${PLAN[k].ex.length} exercícios · ${estMin(k)} min</em></span></button>
+ <p class="lab">Registrar rápido</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/c${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div>
  ${ev.length?`<p class="lab">Cargas que subiram</p>${ev.map(x=>`<button class="sobe" data-ex="${x.e.id}"><span>${esc(x.e.n)}</span><b>${fmtN(x.v)} kg<small>+${fmtN(x.d)}</small></b></button>`).join("")}`:""}
  ${u?`<p class="lab">Última atividade</p><button class="sobe" data-dia="${u.date}"><span>${esc(PLAN[u.day]?PLAN[u.day].title:u.day)}</span><b><small>${quando(u.date)}</small></b></button>`:""}</div>`},
-treinos(){const k=U.pick=live()||nextDay(),c=capa(),n=mexidos(k);return`<div class="home"><h1 class="sr">Treinos</h1><div class="film"><video src="cenas/musc.mp4" poster="cenas/musc.jpg" autoplay muted loop playsinline></video>
+treinos(){const k=U.pick=live()||nextDay(),c=capa(),n=mexidos(k);return`<div class="home"><h1 class="sr">Treinos</h1><div class="film"><video src="cenas/t${k}.mp4" poster="cenas/t${k}.jpg" autoplay muted loop playsinline></video>
  <div class="over"><div class="lg" role="img" aria-label="Self Made Man">${LOGO}</div>${meta_()}</div>
  <div class="low"><p class="kick">${c.kick}</p><h1>${c.h}</h1><p class="meta">${c.meta}</p><button class="btn red" data-go="${k}" id="cb"><span class="bola"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.300v9.400c0 .6.7 1 1.200.6l7-4.700c.4-.3.4-.9 0-1.200l-7-4.700C2.700.300 2 .700 2 1.300z"/></svg></span>${c.cta}</button></div></div>
- <div class="px"><p class="lab">Outros treinos</p>${ABC.filter(x=>x!==k).map(x=>{const u=last(x);return`<button class="faixa" data-go="${x}"><img src="cenas/s${x}.jpg" alt=""><span><small>${u?quando(u.date):""}</small><b>${x} · ${esc(PLAN[x].short)}</b><em>${PLAN[x].ex.length} exercícios · ${estMin(x)} min</em></span></button>`}).join("")}
- <p class="lab">Outras atividades</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div></div></div>`},
+ <div class="px"><p class="lab">Outros treinos</p>${ABC.filter(x=>x!==k).map(x=>{const u=last(x);return`<button class="faixa" data-go="${x}"><img src="cenas/c${x}.jpg" alt=""><span><small>${u?quando(u.date):""}</small><b>${x} · ${esc(PLAN[x].short)}</b><em>${PLAN[x].ex.length} exercícios · ${estMin(x)} min</em></span></button>`}).join("")}
+ <p class="lab">Outras atividades</p><div class="trio3">${CAT.slice(1).map((x,i)=>`<button data-reg="${i+1}"><img src="cenas/c${x.id}.jpg" alt=""><b>${x.n}</b></button>`).join("")}</div></div></div>`},
 exs(){const vis=new Set(),itens=ABC.filter(d=>!U.f||U.f===d).flatMap(d=>PLAN[d].ex.map(e=>({e,d}))).filter(x=>!vis.has(x.e.id)&&vis.add(x.e.id));return`<div class="px top"><h1>Exercícios</h1>
  <input class="busca" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício" value="${esc(U.q||"")}">
  <div class="filtro">${[["","Todos"],...ABC.map(d=>[d,d+" · "+PLAN[d].short])].map(x=>`<button data-f="${x[0]}" class="${(U.f||"")===x[0]?"on":""}">${esc(x[1])}</button>`).join("")}</div>
