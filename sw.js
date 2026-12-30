@@ -1,6 +1,7 @@
-const V = "treino-v9";
+const V = "treino-v20";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-android.png"];
-const MEDIA = ["abre.bin", "musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f);
+const MEDIA = ["abre.bin", "musc.jpg", "nat.jpg", "pil.jpg", "cor.jpg", "sA.jpg", "sB.jpg", "sC.jpg", "sD.jpg", "musc.mp4", "nat.mp4", "pil.mp4", "cor.mp4"].map(f => "cenas/" + f)
+  .concat(["puxada-frontal", "remada-apoiada", "remada-baixa", "face-pull", "rosca-direta", "rosca-martelo", "rosca-alternada", "supino-reto", "supino-inclinado", "desenvolvimento", "elevacao-lateral", "crossover", "triceps-corda", "triceps-testa", "leg-press", "stiff", "hip-thrust", "extensora", "flexora", "abducao", "panturrilha", "barra-fixa", "flexao", "remada-curvada"].flatMap(f => ["cenas/exercicios/" + f + ".jpg", "cenas/exercicios/" + f + ".mp4"]));
 /* ignora a cópia do navegador para não guardar arquivo antigo */
 const novo = u => new Request(u, { cache: "reload" });
 /* o essencial precisa entrar; fotos e vídeos entram se der e completam depois */
